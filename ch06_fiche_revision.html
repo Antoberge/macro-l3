@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chapitre 6 · fiche de révision</title><style>
+/* Fiches de révision (HTML, quatre onglets) : style commun à tous les chapitres.
+   Une seule police, de type Arial : Aptos si le navigateur la trouve, sinon Arial, Helvetica ou l'équivalent du système (aucune
+   police intégrée). Noir sur blanc ; un bandeau gris clair porte l'en-tête et les onglets.
+   Chaque onglet a deux colonnes : la navigation à gauche (sommaire, score, liste des exercices), qui reste visible pendant la lecture,
+   et le contenu à droite. Un bleu foncé pour tout ce qui se clique, un fond gris très clair pour la correction.
+   Les couleurs des nombres sont celles du cours (classes k-…). Les polices sont déclarées par le générateur. */
+
+:root {
+  --encre: #1c1c1c;
+  --gris: #5c5b58;
+  --gris2: #8a8781;
+  --bande: #f1f0eb;
+  --doux: #f6f5f1;
+  --filet: #d9d6ce;
+  --accent: #1d3a58;
+  --accent-doux: #e7edf4;
+  --accent-moyen: #c3cfdc;
+  --juste: #2c6a4e;
+  --faux: #a3372d;
+  --police: Aptos, Arial, Helvetica, 'Liberation Sans', Arimo, sans-serif;
+  --nav: 3.05rem;
+  --cote: 14rem;
+  color-scheme: light;
+}
+
+html { font-size: 17px; background: #fff; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav) + 1rem); }
+body { margin: 0; background: #fff; color: var(--encre); font-family: var(--police); font-size: 1rem; line-height: 1.55;
+       font-variant-numeric: lining-nums; font-kerning: normal; text-rendering: optimizeLegibility; }
+p { margin: 0 0 .6rem; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+var { font-style: italic; }
+b, strong { font-weight: 700; }
+sup, sub { font-size: .72em; line-height: 0; }
+.nb { white-space: nowrap; }
+button { font-family: var(--police); }
+
+/* en-tête et onglets */
+.bandeau { background: var(--bande); }
+.bandeau-in { max-width: 68rem; margin: 0 auto; padding: 2rem 1.2rem .9rem; }
+.sur { font: 400 .86rem/1.35 var(--police); color: var(--gris); margin: 0 0 .45rem; }
+h1 { font: 700 2.05rem/1.15 var(--police); margin: 0; letter-spacing: -.01em; }
+.onglets { position: sticky; top: 0; z-index: 20; background: var(--bande); }
+.onglets-in { max-width: 68rem; margin: 0 auto; padding: .55rem 1.2rem 0; display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; }
+.onglets-in::-webkit-scrollbar { display: none; }
+.onglets a { font: 400 .98rem/1 var(--police); color: var(--gris); text-decoration: none; padding: .78rem 1.05rem .72rem; border-radius: 9px 9px 0 0;
+             white-space: nowrap; display: flex; align-items: baseline; gap: .45rem; }
+.onglets a:hover { color: var(--encre); }
+.onglets a[aria-selected="true"] { background: #fff; color: var(--accent); font-weight: 700; }
+.onglets a:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.cpt { font-size: .78em; font-weight: 400; color: var(--gris2); font-variant-numeric: tabular-nums; }
+
+/* deux colonnes : navigation à gauche, contenu à droite */
+.grille { max-width: 68rem; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; display: grid; grid-template-columns: var(--cote) minmax(0, 1fr); gap: 3rem; }
+.contenu { max-width: 46rem; min-width: 0; }
+.cote { position: sticky; top: calc(var(--nav) + 1.6rem); align-self: start; max-height: calc(100vh - var(--nav) - 2.6rem); overflow-y: auto;
+        font: .87rem/1.35 var(--police); padding: 0 0 1rem; scrollbar-width: thin; }
+.cote-titre { font: 700 .8rem/1.3 var(--police); color: var(--gris); margin: 1.25rem 0 .3rem .55rem; }
+.cote-titre:first-child { margin-top: 0; }
+.cote-nav a { display: grid; grid-template-columns: 1.45rem minmax(0, 1fr); padding: .32rem .55rem; border-radius: 7px; color: var(--encre); text-decoration: none; }
+.cote-nav a:hover { background: var(--doux); }
+.cote-nav a[aria-current="true"] { background: var(--accent-doux); color: var(--accent); font-weight: 700; }
+.cote-nav a:focus-visible, .pastille:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.cote-nav .n { color: var(--accent); font-weight: 700; }
+.cote-compte { color: var(--gris); margin: 1.1rem 0 0 .55rem; font-variant-numeric: tabular-nums; }
+.cote-compte span { font-weight: 700; color: var(--accent); }
+
+/* éléments communs */
+h2 { font: 700 1.38rem/1.25 var(--police); margin: 0 0 .6rem; letter-spacing: -.005em; }
+h3 { font: 700 1.16rem/1.3 var(--police); margin: 0 0 .9rem; }
+.num { color: var(--accent); margin-right: .55rem; font-variant-numeric: lining-nums; }
+.chapeau { font-size: 1.05rem; color: #3b3a37; margin: 0 0 1.5rem; }
+.bloc { margin: 0 0 3rem; }
+.etq { font: 700 .8rem/1.2 var(--police); color: var(--accent); margin-right: .4rem; letter-spacing: .01em; }
+.renvois { font: .86rem/1.5 var(--police); color: var(--gris); margin: .7rem 0 0; }
+.renvois .etq { color: var(--gris); }
+.src { font: .8rem/1.45 var(--police); color: var(--gris); margin: .7rem 0 0; }
+.src .etq { color: var(--gris); }
+.act { font: 400 .84rem/1 var(--police); color: var(--accent); background: #fff; border: 1px solid var(--accent-moyen); border-radius: 999px;
+       padding: .45rem .9rem; cursor: pointer; }
+.act:hover { border-color: var(--accent); background: var(--accent-doux); }
+.act[aria-expanded="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.act:focus-visible, .rep:focus-visible, .option:focus-visible, .valider:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* onglet 1 : l'essentiel */
+.trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 1.2rem 0 1.5rem; }
+.trois p { font-size: .97rem; margin: 0; }
+.trois .q, .deux .q2 { font: 700 .9rem/1.3 var(--police); color: var(--accent); margin: 0 0 .4rem; }
+.deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; background: var(--doux); border-radius: 12px; padding: 1.05rem 1.3rem; }
+.deux p { font-size: .97rem; margin: 0; }
+.deux .q2 { color: var(--gris); }
+ul.points { list-style: none; padding: 0; margin: .9rem 0 0; }
+ul.points > li { position: relative; padding-left: 1.25rem; margin: 0 0 .9rem; }
+ul.points > li::before { content: ""; position: absolute; left: .15rem; top: .66em; width: .38rem; height: .38rem; border-radius: 50%; background: var(--accent); }
+ul.points > li.li-fig { padding-left: 0; }
+ul.points > li.li-fig::before { content: none; }
+.fig { margin: 1.1rem 0 1.4rem; }
+.fig figcaption { font: 700 .88rem/1.4 var(--police); margin: 0 0 .55rem; }
+.graph { display: block; width: 100%; height: auto; }
+.graph .g-lab, .graph .g-axe { font-family: var(--police); font-size: 13px; fill: #56544f; }
+.graph .g-val, .graph .g-fin { font-family: var(--police); font-size: 13px; font-weight: 700; }
+.graph .g-val { fill: var(--encre); }
+.graph .g-grille { stroke: #ebe9e3; stroke-width: 1; }
+.graph .g-ref { stroke: #a9a59c; stroke-width: 1; stroke-dasharray: 3 3; }
+.chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.7rem 1.5rem; margin-top: 1.2rem; }
+.chiffres p { margin: 0; }
+.chiffres .val { font: 700 1.35rem/1.15 var(--police); color: var(--accent); margin-bottom: .25rem; }
+.chiffres .lib { font-size: .97rem; line-height: 1.35; margin-bottom: .2rem; }
+.chiffres .sous { font: .82rem/1.4 var(--police); color: var(--gris); }
+
+/* onglet 2 : vrai ou faux */
+.score-txt { margin: 0 .55rem .9rem; }
+.score-txt b { display: block; font-size: 1.1rem; font-weight: 700; color: var(--accent); margin-bottom: .1rem; }
+.score-txt span { display: block; color: var(--gris); }
+.pastilles { display: grid; grid-template-columns: repeat(5, 2rem); gap: .45rem; margin: 0 .55rem 1.1rem; }
+.pastille { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%;
+            border: 1.5px solid var(--accent-moyen); color: var(--accent); background: #fff; font: 700 .82rem/1 var(--police); text-decoration: none; }
+.pastille:hover { border-color: var(--accent); background: var(--accent-doux); }
+.pastille.juste { background: var(--juste); border-color: var(--juste); color: #fff; }
+.pastille.faux { background: var(--faux); border-color: var(--faux); color: #fff; }
+.score .act { margin-left: .55rem; }
+ol.vf { list-style: none; padding: 0; margin: 0; }
+.vf-q { display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); padding: 1.05rem 0; }
+.vf-n { font: 700 1.05rem/1.55 var(--police); color: var(--accent); margin: 0; }
+.vf-texte { font-size: 1.03rem; margin: 0 0 .7rem; }
+.vf-choix { display: flex; gap: .55rem; margin: 0; }
+.rep { font: 700 .9rem/1 var(--police); color: var(--accent); background: #fff; border: 1.5px solid var(--accent-moyen); border-radius: 999px;
+       padding: .5rem 1.25rem; cursor: pointer; }
+.rep:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-doux); }
+.rep:disabled { cursor: default; color: var(--gris2); border-color: #e2e0da; }
+.rep.bonne { color: var(--juste); border-color: var(--juste); }
+.rep.choisi { color: #fff; background: var(--accent); border-color: var(--accent); }
+.rep.choisi.bonne { background: var(--juste); border-color: var(--juste); }
+.rep.choisi:not(.bonne) { background: var(--faux); border-color: var(--faux); }
+.vf-expl { margin: .8rem 0 0; }
+.vf-expl p { font-size: .98rem; }
+.verdict { font: 700 .92rem var(--police); }
+.verdict.juste { color: var(--juste); }
+.verdict.faux { color: var(--faux); }
+.vf-fin { display: none; }
+
+/* onglet 3 : savoir-faire */
+.groupe { margin-bottom: 2.6rem; }
+ol.sf { list-style: none; padding: 0; margin: 0; }
+.sf-i { display: grid; grid-template-columns: 1.7rem 2.5rem minmax(0, 1fr); align-items: start; margin: 0 0 1.35rem; }
+.sf-id { font: 700 .92rem/1.55rem var(--police); color: var(--accent); cursor: pointer; padding-top: .08rem; }
+.sf-quoi { display: block; font-weight: 700; cursor: pointer; margin: 0 0 .3rem; }
+.sf-outil, .sf-piege { font-size: .97rem; margin: 0 0 .25rem; }
+.sf-piege { color: #3b3a37; }
+.sf-c .renvois { margin-top: .35rem; }
+input.sait { appearance: none; -webkit-appearance: none; width: 1.05rem; height: 1.05rem; margin: .32rem 0 0; border: 1.5px solid var(--accent-moyen);
+             border-radius: 4px; background: #fff; cursor: pointer; }
+input.sait:hover { border-color: var(--accent); }
+input.sait:checked { background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat; border-color: var(--accent); }
+input.sait:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* onglet 4 : exercices */
+.ex-choix { display: none; }
+.ex-tete { margin: 0 0 1.3rem; }
+.ex-sur, .ex-meta { font: .86rem/1.4 var(--police); color: var(--gris); margin: 0 0 .35rem; }
+.ex-meta { margin: .35rem 0 0; }
+.ex h2 { font-size: 1.45rem; }
+.enonce { margin: 0 0 .3rem; }
+ol.q { list-style: none; padding: 0; margin: 1.3rem 0 0; }
+ol.q > li { position: relative; padding-left: 2.25rem; margin: 0 0 1.55rem; }
+ol.q .let { position: absolute; left: 0; top: .12rem; width: 1.55rem; height: 1.55rem; border-radius: 50%; background: var(--accent-doux); color: var(--accent);
+            font: 700 .82rem/1.55rem var(--police); text-align: center; }
+ol.q .qt p:last-child { margin-bottom: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .45rem; margin: .55rem 0 0; }
+.bloc-q { margin: .7rem 0 0; }
+.corr, .bilan { background: var(--doux); border-radius: 12px; padding: .85rem 1.1rem .35rem; }
+.corr .calc { font-variant-numeric: lining-nums tabular-nums; }
+.ordre { margin: 1.2rem 0 0; font-size: .98rem; }
+.ex-pied { display: flex; justify-content: space-between; gap: 1.5rem; margin: 2.6rem 0 0; padding-top: 1.1rem; border-top: 1px solid #ebe9e3; }
+.ex-pied a { font: .88rem/1.4 var(--police); text-decoration: none; max-width: 48%; color: var(--encre); }
+.ex-pied a .dir { display: block; font-weight: 700; color: var(--accent); margin-bottom: .1rem; }
+.ex-pied a:hover .dir { text-decoration: underline; }
+.ex-pied .suiv { text-align: right; margin-left: auto; }
+.ex-pied .prec .dir::before { content: "← "; }
+.ex-pied .suiv .dir::after { content: " →"; }
+/* fiches à faire sur papier : l'énoncé seul, un lien vers le corrigé ; onglet Corrigé de même forme */
+.vers-corrige, .vers-enonce { font: 700 .92rem/1.4 var(--police); margin: 1.6rem 0 0; }
+.vers-enonce { font-size: .86rem; margin: .45rem 0 0; }
+.vers-corrige a, .vers-enonce a { color: var(--accent); text-decoration: none; }
+.vers-corrige a:hover, .vers-enonce a:hover { text-decoration: underline; }
+.vers-corrige a::after { content: " →"; }
+.vers-enonce a::before { content: "← "; }
+.corr-t > :first-child { margin-top: 0; }
+/* onglet Problème : sujet de type examen, documents, parties et barème */
+.pts { font: 400 .86rem/1.4 var(--police); color: var(--gris); white-space: nowrap; }
+.corr-t > p.pts { margin: 0 0 .25rem; }
+.pb-docs { margin: 1.6rem 0 0; }
+.pb-doc { margin: 0 0 1.6rem; }
+.pb-doc h3, .pb-co-partie { font-size: 1.05rem; margin: 0 0 .6rem; }
+.pb-partie h3 { display: flex; align-items: baseline; gap: .6rem; }
+.pb-partie h3 .pts { margin-left: auto; }
+.pb-co-partie { margin: 2rem 0 .8rem; display: flex; align-items: baseline; gap: .6rem; }
+.co-bilan { margin: 1rem 0 0; }
+
+/* vérification des résultats */
+.verif { font-size: .95rem; background: #fff; border: 1px solid var(--filet); border-radius: 12px; padding: .8rem 1rem .4rem; }
+.verif .champs { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; align-items: baseline; margin: 0 0 .5rem; }
+.verif label { white-space: nowrap; }
+.verif label .lab, .choix .lab { font: .86rem var(--police); color: var(--gris); margin-right: .4rem; }
+.verif input { font: inherit; color: var(--encre); background: var(--doux); width: 6.6em; padding: .22rem .4rem; margin: 0 .25rem;
+               border: 1px solid var(--filet); border-radius: 6px; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.verif input:focus { outline: none; border-color: var(--accent); background: #fff; }
+.verif input.juste { border-color: var(--juste); background: #eef5f1; }
+.valider { font: 700 .85rem/1 var(--police); color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: .5rem 1.05rem; cursor: pointer; }
+.valider-l { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; }
+.retour { font-size: .95rem; }
+.retour b { font: 700 .85rem var(--police); }
+.choix { margin: 0 0 .55rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; }
+.option { font: .86rem/1 var(--police); color: var(--accent); background: #fff; border: 1px solid var(--accent-moyen); border-radius: 999px;
+          padding: .42rem .85rem; cursor: pointer; }
+.option:hover { border-color: var(--accent); }
+.option[aria-pressed="true"] { color: #fff; background: var(--juste); border-color: var(--juste); }
+.option.faux[aria-pressed="true"] { background: var(--faux); border-color: var(--faux); }
+
+/* tableaux de données */
+.tab { overflow-x: auto; }
+table.d { border-collapse: collapse; margin: .9rem 0 1.1rem; font-size: .95rem; font-variant-numeric: lining-nums tabular-nums;
+          border-top: 1px solid #9c988f; border-bottom: 1px solid #9c988f; }
+table.d th, table.d td { white-space: nowrap; }
+table.d th { font: 400 .84rem/1.3 var(--police); color: var(--gris); text-align: right; padding: .45rem .9rem .3rem; vertical-align: bottom; }
+table.d thead th { border-bottom: 1px solid var(--filet); }
+table.d td { text-align: right; padding: .2rem .9rem; }
+table.d tr.sh th { padding-top: .8rem; border-bottom: 1px solid var(--filet); }
+table.d th:first-child, table.d td:first-child { text-align: left; padding-left: 0; }
+table.d.tl2 td:nth-child(2), table.d.tl2 th:nth-child(2) { text-align: left; }
+
+/* code couleur des nombres, identique au cours */
+.k-vol { color: #2C5784; } .k-prix { color: #C0453B; } .k-nom { color: #4F5F6B; } .k-h { color: #285D51; }
+.k-pop { color: #96692A; } .k-rev { color: #285D51; } .k-em { color: #C0453B; } .k-int { color: #285D51; }
+.k-moy { color: #7F2E27; } .k-med { color: #285D51; } .k-moins { color: #C0453B; }
+.k-vol, .k-prix, .k-nom, .k-h, .k-pop, .k-rev, .k-em, .k-int, .k-moy, .k-med, .k-moins, .k-res { font-weight: 700; }
+/* chapitre 2 : capital physique, capital humain, productivité globale des facteurs, pays de référence (charte du cours) */
+.k-cap { color: #5C6B1A; } .k-hc { color: #285D51; } .k-ptf { color: #8E2F6E; } .k-ref { color: #4F5F6B; }
+.k-cap, .k-hc, .k-ptf, .k-ref { font-weight: 700; }
+
+.pied { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; font: .8rem/1.5 var(--police); color: var(--gris2); }
+.pied p { max-width: 46rem; margin-left: calc(var(--cote) + 3rem); }
+
+@media (max-width: 1000px) {
+  :root { --cote: 12.5rem; }
+  .grille { gap: 2.2rem; }
+  .pied p { margin-left: calc(var(--cote) + 2.2rem); }
+  .trois { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .grille { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 1.5rem; }
+  .cote { position: static; max-height: none; overflow: visible; padding: 0; margin: 0 0 1.8rem; }
+  .cote-nav a[aria-current="true"] { background: none; color: var(--encre); font-weight: 400; }
+  .g-essentiel .cote, .g-sf .cote { border-bottom: 1px solid #ebe9e3; padding-bottom: 1.1rem; }
+  .g-vf .cote, .g-ex .cote { display: none; }
+  .vf-fin { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1rem;
+            font: .92rem/1.35 var(--police); background: var(--doux); border-radius: 12px; padding: .8rem 1rem; margin: 1rem 0 0; }
+  .vf-fin .score-txt { margin: 0; }
+  .ex-choix { display: flex; align-items: center; gap: .5rem; margin: 0 0 1.4rem; font: .9rem var(--police); }
+  .ex-choix select { font: inherit; flex: 1; min-width: 0; padding: .45rem .5rem; border: 1px solid var(--accent-moyen); border-radius: 8px; background: #fff; color: var(--encre); }
+  .deux { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .pied p { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  html { font-size: 16px; }
+  .bandeau-in { padding-top: 1.4rem; }
+  h1 { font-size: 1.6rem; }
+  .onglets-in { padding: .45rem .5rem 0; gap: 0; }
+  .onglets a { padding: .7rem .5rem .66rem; font-size: .88rem; }
+  .cpt { display: none; }
+  .chiffres { grid-template-columns: minmax(0, 1fr); }
+  .sf-i { grid-template-columns: 1.6rem 2.3rem minmax(0, 1fr); }
+  .vf-q { grid-template-columns: 1.7rem minmax(0, 1fr); }
+  .ex-pied { flex-direction: column; }
+  .ex-pied a { max-width: none; }
+  table.d th:first-child, table.d td:first-child { white-space: normal; min-width: 7.5em; }
+  table.d th, table.d td { padding-left: .45rem; padding-right: .45rem; }
+}
+
+@media print {
+  @page { size: A4; margin: 15mm 16mm 16mm; }
+  html { font-size: 10pt; }
+  .onglets, .cote, .actions, .verif, .vf-fin, .ex-choix, .ex-pied { display: none !important; }
+  .panneau[hidden], .ex[hidden] { display: block !important; }
+  .panneau + .panneau { break-before: page; }
+  .grille { display: block; padding: 0; max-width: none; }
+  .contenu { max-width: none; }
+  .ex { break-before: page; }
+  .bandeau { background: none; }
+  .bandeau-in { padding-left: 0; padding-right: 0; }
+  .pied p { margin-left: 0; }
+  .ex-tete, h2, h3 { break-after: avoid; }
+  ol.q > li, .sf-i, .vf-q, table.d, .fig, .chiffres > div { break-inside: avoid; }
+  .vf-q { padding: .45rem 0; }
+  .vf-texte { margin-bottom: .35rem; }
+  .rep { padding: .3rem .9rem; }
+  a { color: inherit; text-decoration: none; }
+  /* fiches à faire sur papier : on imprime l'onglet affiché seulement (les énoncés, ou le corrigé), sans les liens entre eux */
+  .papier .panneau[hidden] { display: none !important; }
+  .papier .vers-corrige, .papier .vers-enonce { display: none !important; }
+}
+</style><noscript><style>.panneau[hidden],.ex[hidden],.bloc-q.corr[hidden],.bloc-q.bilan[hidden],.vf-expl[hidden]{display:block!important}.onglets,.cote,.ex-choix,.vf-fin,.actions,.vf-choix{display:none!important}</style></noscript></head>
+<body class="papier">
+<header class="bandeau"><div class="bandeau-in"><p class="sur">Macroéconomie, L3 · HEC Paris · chapitre 6 · fiche de révision</p><h1><span class="nb">Peut-on</span> annuler la dette ?</h1></div></header><nav class="onglets" role="tablist" aria-label="Parties de la fiche"><div class="onglets-in"><a role="tab" id="t-essentiel" href="#essentiel" aria-controls="p-essentiel" aria-selected="true">L’essentiel</a><a role="tab" id="t-vrai-faux" href="#vrai-faux" aria-controls="p-vrai-faux" aria-selected="false">Vrai ou faux<span class="cpt" data-cpt="vf">0/10</span></a><a role="tab" id="t-savoir-faire" href="#savoir-faire" aria-controls="p-savoir-faire" aria-selected="false">Savoir-faire<span class="cpt" data-cpt="sf">0/16</span></a><a role="tab" id="t-exercices" href="#exercices" aria-controls="p-exercices" aria-selected="false">Exercices<span class="cpt">20</span></a><a role="tab" id="t-probleme" href="#probleme" aria-controls="p-probleme" aria-selected="false">Problème</a><a role="tab" id="t-corrige" href="#corrige" aria-controls="p-corrige" aria-selected="false">Corrigé</a></div></nav><main><section class="panneau" role="tabpanel" id="p-essentiel" aria-labelledby="t-essentiel"><div class="grille g-essentiel"><aside class="cote"><p class="cote-titre">Sommaire</p><nav class="cote-nav" aria-label="Sommaire de l'essentiel"><a href="#ess-reponse"><span class="n"></span><span class="t">La réponse</span></a><a href="#ess-1"><span class="n">1</span><span class="t">Comment évolue une dette ?</span></a><a href="#ess-2"><span class="n">2</span><span class="t">Où en est la France ?</span></a><a href="#ess-3"><span class="n">3</span><span class="t">Que font les banques centrales ?</span></a><a href="#ess-4"><span class="n">4</span><span class="t"><span class="nb">Peut-on</span> annuler la dette ?</span></a><a href="#ess-chiffres"><span class="n"></span><span class="t">Chiffres à retenir</span></a></nav></aside><div class="contenu"><section class="bloc" id="ess-reponse"><h2>La réponse du chapitre</h2><p class="chapeau">On peut réduire la dette de plusieurs façons, et chacune fait payer quelqu’un. Effacer les titres de la banque centrale ne change pas ce que l’État et la banque centrale doivent ensemble aux autres : les réserves restent dues, et le traité l’interdit. Cesser de payer des prêteurs privés coûte cher et se paie ensuite en taux. L’inflation n’allège la dette que si elle surprend. Reste la voie lente : un solde primaire proche de celui qui stabilise la dette, d’autant plus exigeant que les taux montent.</p>
+<div class="trois"><div><p class="q">La dynamique</p><p>Le ratio de dette varie de (i − γ) / (1 + γ) × d moins le solde primaire : il peut baisser malgré un déficit primaire si la croissance dépasse assez le taux.</p></div><div><p class="q">La France</p><p>Un effort d’environ 3 points de PIB (90 Md€) aux conditions de 2025, plus à mesure que la dette se refinance à des taux plus hauts.</p></div><div><p class="q">Les banques centrales</p><p>Elles détiennent une part de la dette (17 % pour la France mi-2026, 14 % aux États-Unis), payée en réserves au taux du jour : depuis 2022, elles perdent.</p></div><div><p class="q">L’annulation</p><p>Effacer, imprimer, faire défaut : chaque voie déplace la charge, vers les banques, les détenteurs de billets ou les prêteurs.</p></div></div>
+<div class="deux"><div><p class="q2">L’économiste peut établir</p><p>La dynamique du ratio et le solde qui le stabilise ; le fait qu’un achat ou un effacement de titres par la banque centrale ne change pas ce que le secteur public doit aux autres ; le faible rendement du seigneuriage ; le coût d’un défaut.</p></div><div><p class="q2">Reste débattu</p><p>Le bon rythme de l’effort et sa composition ; l’écart futur entre taux et croissance ; jusqu’où une banque centrale doit protéger un État contre la panique des marchés.</p></div></div></section>
+<section class="bloc partie" id="ess-1"><h2><span class="num">1</span>Comment évolue une dette ?</h2><ul class="points"><li><b>Accumulation</b> : D(t) = (1 + i) D(t − 1) + G(t) − T(t), avec i le taux apparent, T les recettes et G les dépenses hors intérêts ; le déficit public, G(t) − T(t) + i D(t − 1), comprend les intérêts.</li><li><b>Ratio</b> : d(t) − d(t − 1) = (i − γ) / (1 + γ) × d(t − 1) + (G(t) − T(t)) / Y(t). L’<b>effet boule de neige</b> alourdit la dette quand le taux dépasse la croissance du PIB nominal γ.</li><li><b>Solde stabilisant</b> = (i − γ) / (1 + γ) × d, la règle ; en solde total, le déficit qui stabilise vaut γ / (1 + γ) × d. La projection : si la croissance dépasse le taux, un déficit primaire constant mène à une dette stable, d∞ = (1 + γ) / (γ − i) × (G − T) / Y.</li><li><b>Taxe inflationniste</b> ≈ π × dette : i − γ ≈ r − g, et seule l’inflation qui surprend allège la dette aux dépens des prêteurs. Le <b>taux apparent</b> rattrape le taux de marché au rythme du refinancement, un m-ième de l’écart par an.</li></ul><p class="renvois"><span class="etq">S’entraîner</span> savoir-faire <a href="#sf-1-1">1.1</a>, <a href="#sf-1-2">1.2</a>, <a href="#sf-1-3">1.3</a>, <a href="#sf-1-4">1.4</a> et <a href="#sf-1-5">1.5</a> · exercices <a href="#exercice-1">1</a>, <a href="#exercice-2">2</a>, <a href="#exercice-3">3</a>, <a href="#exercice-4">4</a>, <a href="#exercice-5">5</a>, <a href="#exercice-17">17</a>, <a href="#exercice-18">18</a> et <a href="#exercice-19">19</a></p></section>
+<section class="bloc partie" id="ess-2"><h2><span class="num">2</span>Où en est la France ?</h2><ul class="points"><li>Fin 2025, la dette publique vaut <b>115,7 %</b> du PIB (3 460,5 Md€) ; de 2001 à 2025, le ratio a gagné 56,0 points, dont 54,3 par les déficits primaires.</li><li class="li-fig"><figure class="fig"><figcaption>Dette publique de la France, 1977-2025 · % du PIB</figcaption><svg viewBox="0 0 640 250" role="img" aria-label="Dette publique de la France, 1977-2025" class="graph"><title>Dette publique de la France, 1977-2025</title><line x1="42" x2="441" y1="220.0" y2="220.0" class="g-grille"/><text x="34" y="224.0" text-anchor="end" class="g-axe">0</text><line x1="42" x2="441" y1="190.6" y2="190.6" class="g-grille"/><text x="34" y="194.6" text-anchor="end" class="g-axe">20</text><line x1="42" x2="441" y1="161.1" y2="161.1" class="g-grille"/><text x="34" y="165.1" text-anchor="end" class="g-axe">40</text><line x1="42" x2="441" y1="131.7" y2="131.7" class="g-grille"/><text x="34" y="135.7" text-anchor="end" class="g-axe">60</text><line x1="42" x2="441" y1="102.3" y2="102.3" class="g-grille"/><text x="34" y="106.3" text-anchor="end" class="g-axe">80</text><line x1="42" x2="441" y1="72.9" y2="72.9" class="g-ref"/><text x="34" y="76.9" text-anchor="end" class="g-axe">100</text><line x1="42" x2="441" y1="43.4" y2="43.4" class="g-grille"/><text x="34" y="47.4" text-anchor="end" class="g-axe">120</text><line x1="42" x2="441" y1="14.0" y2="14.0" class="g-grille"/><text x="34" y="18.0" text-anchor="end" class="g-axe">140</text><text x="66.9" y="242" text-anchor="middle" class="g-axe">1980</text><text x="150.1" y="242" text-anchor="middle" class="g-axe">1990</text><text x="233.2" y="242" text-anchor="middle" class="g-axe">2000</text><text x="316.3" y="242" text-anchor="middle" class="g-axe">2010</text><text x="399.4" y="242" text-anchor="middle" class="g-axe">2020</text><text x="441.0" y="242" text-anchor="middle" class="g-axe">2025</text><path d="M42.0,189.2 L50.3,187.2 L58.6,187.3 L66.9,187.9 L75.2,186.1 L83.6,180.9 L91.9,178.9 L100.2,175.2 L108.5,172.7 L116.8,172.0 L125.1,168.5 L133.4,168.7 L141.8,167.6 L150.1,165.8 L158.4,164.7 L166.7,158.9 L175.0,149.3 L183.3,144.4 L191.6,134.9 L199.9,130.8 L208.2,128.8 L216.6,128.6 L224.9,129.6 L233.2,132.1 L241.5,132.7 L249.8,129.9 L258.1,123.8 L266.4,121.6 L274.8,119.7 L283.1,123.8 L291.4,123.7 L299.7,117.3 L308.0,96.3 L316.3,93.0 L324.6,89.4 L332.9,85.0 L341.2,80.9 L349.6,78.5 L357.9,77.3 L366.2,75.6 L374.5,74.7 L382.8,75.0 L391.1,75.6 L399.4,50.9 L407.8,54.0 L416.1,56.1 L424.4,58.9 L432.7,54.3 L441.0,49.8" fill="none" stroke="#2C5784" stroke-width="2.4" stroke-linejoin="round"/><circle cx="441.0" cy="49.8" r="3.2" fill="#2C5784"/><text x="450.0" y="53.8" class="g-fin" fill="#2C5784">Dette publique : 115,7 %</text></svg><p class="src"><span class="etq">Source</span> Commission européenne, AMECO avant 2000 ; Eurostat et Insee ensuite.</p></figure></li><li>En 2025, le taux apparent (2,02 %) et la croissance nominale (1,90 %) sont presque égaux ; le taux à dix ans atteint 4,89 % en octobre 2026.</li><li>En 2022-2023, l’inflation a retiré 292 Md€ de valeur réelle aux prêteurs, pour 104 Md€ d’intérêts.</li><li><b>Effort</b> qui stabiliserait la dette aux conditions de 2025 : 3,0 points de PIB ; chaque point de taux en plus, une fois la dette refinancée, en ajoute 1,12.</li><li>Un <b>prêteur</b> se demande si la dette monte, si l’effort qui l’arrêterait est crédible et ce que coûterait une hausse des taux ; son verdict se lit dans l’écart de taux avec l’Allemagne.</li></ul><p class="renvois"><span class="etq">S’entraîner</span> savoir-faire <a href="#sf-2-1">2.1</a>, <a href="#sf-2-2">2.2</a> et <a href="#sf-2-3">2.3</a> · exercices <a href="#exercice-11">11</a> et <a href="#exercice-12">12</a></p></section>
+<section class="bloc partie" id="ess-3"><h2><span class="num">3</span>Que font les banques centrales ?</h2><ul class="points"><li>Au plancher des taux, la banque centrale agit sur les <b>taux longs</b> : par ses <b>indications</b> sur les taux futurs, et par ses <b>achats de titres</b>, qui abaissent la prime de terme.</li><li>Un achat de titres publics ne réduit pas la dette : réunis, l’État et la banque centrale doivent autant, en réserves rémunérées au taux du jour au lieu de titres à taux fixe.</li><li class="li-fig"><figure class="fig"><figcaption>Part de la dette publique détenue par la banque centrale, fin d’année, 2007-2025 · %</figcaption><svg viewBox="0 0 640 250" role="img" aria-label="Part de la dette publique détenue par la banque centrale, fin d&#x27;année, 2007-2025" class="graph"><title>Part de la dette publique détenue par la banque centrale, fin d&#x27;année, 2007-2025</title><line x1="42" x2="479" y1="220.0" y2="220.0" class="g-ref"/><text x="34" y="224.0" text-anchor="end" class="g-axe">0</text><line x1="42" x2="479" y1="185.7" y2="185.7" class="g-grille"/><text x="34" y="189.7" text-anchor="end" class="g-axe">5</text><line x1="42" x2="479" y1="151.3" y2="151.3" class="g-grille"/><text x="34" y="155.3" text-anchor="end" class="g-axe">10</text><line x1="42" x2="479" y1="117.0" y2="117.0" class="g-grille"/><text x="34" y="121.0" text-anchor="end" class="g-axe">15</text><line x1="42" x2="479" y1="82.7" y2="82.7" class="g-grille"/><text x="34" y="86.7" text-anchor="end" class="g-axe">20</text><line x1="42" x2="479" y1="48.3" y2="48.3" class="g-grille"/><text x="34" y="52.3" text-anchor="end" class="g-axe">25</text><line x1="42" x2="479" y1="14.0" y2="14.0" class="g-grille"/><text x="34" y="18.0" text-anchor="end" class="g-axe">30</text><text x="42.0" y="242" text-anchor="middle" class="g-axe">2007</text><text x="114.8" y="242" text-anchor="middle" class="g-axe">2010</text><text x="187.7" y="242" text-anchor="middle" class="g-axe">2013</text><text x="260.5" y="242" text-anchor="middle" class="g-axe">2016</text><text x="333.3" y="242" text-anchor="middle" class="g-axe">2019</text><text x="406.2" y="242" text-anchor="middle" class="g-axe">2022</text><text x="479.0" y="242" text-anchor="middle" class="g-axe">2025</text><path d="M42.0,119.1 L66.3,168.7 L90.6,151.7 L114.8,145.7 L139.1,110.1 L163.4,121.8 L187.7,97.2 L211.9,90.2 L236.2,96.4 L260.5,102.8 L284.8,106.2 L309.1,124.4 L333.3,126.9 L357.6,71.2 L381.9,52.3 L406.2,65.9 L430.4,97.9 L454.7,117.4 L479.0,125.9" fill="none" stroke="#4F5F6B" stroke-width="2.4" stroke-linejoin="round"/><circle cx="479.0" cy="125.9" r="3.2" fill="#4F5F6B"/><text x="488.0" y="129.9" class="g-fin" fill="#4F5F6B">États-Unis : 13,7 %</text><path d="M236.2,190.5 L260.5,144.5 L284.8,106.0 L309.1,95.7 L333.3,97.7 L357.6,62.4 L381.9,26.5 L406.2,26.1 L430.4,42.2 L454.7,64.2 L479.0,88.4" fill="none" stroke="#2C5784" stroke-width="2.4" stroke-linejoin="round"/><circle cx="479.0" cy="88.4" r="3.2" fill="#2C5784"/><text x="488.0" y="92.4" class="g-fin" fill="#2C5784">France : 19,2 %</text></svg><p class="src"><span class="etq">Source</span> Réserve fédérale (H.4.1) et Trésor américain (« Debt to the Penny ») ; BCE (PSPP et PEPP), Eurostat et Insee.</p></figure></li><li><b>Résultat</b> de la banque centrale ≈ (taux des titres − taux des réserves) × titres : depuis 2022, il est négatif ; la Réserve fédérale ne verse plus rien au Trésor (actif différé de 246 Md$ au plus haut).</li><li>Les <b>prêts longs aux banques</b> de 2020-2022 leur ont rapporté sans risque quand les taux sont remontés, jusqu’au changement de règle d’octobre 2022 : ce gain était une perte de la banque centrale.</li><li>Une même dette peut avoir <b>deux équilibres</b> ; un filet crédible (OMT en 2012, TPI en 2022) supprime le mauvais.</li></ul><p class="renvois"><span class="etq">S’entraîner</span> savoir-faire <a href="#sf-3-1">3.1</a>, <a href="#sf-3-2">3.2</a>, <a href="#sf-3-3">3.3</a> et <a href="#sf-3-4">3.4</a> · exercices <a href="#exercice-6">6</a>, <a href="#exercice-7">7</a>, <a href="#exercice-8">8</a>, <a href="#exercice-13">13</a>, <a href="#exercice-14">14</a> et <a href="#exercice-15">15</a></p></section>
+<section class="bloc partie" id="ess-4"><h2><span class="num">4</span><span class="nb">Peut-on</span> annuler la dette ?</h2><ul class="points"><li>Effacer les 597 Md€ de titres français de l’Eurosystème ôterait 20 points de PIB de dette au sens de Maastricht ; les réserves resteraient dues aux banques. Le débat de 2026 porte sur <b>qui paierait leurs intérêts</b> : la banque centrale (l’État ne gagne rien), les banques et leurs clients (réserves gelées sans intérêt), ou tout le monde par l’inflation (réserves libres). Le budget de l’État y gagnerait environ 3 Md€ d’intérêts par an.</li><li>Le <b>seigneuriage</b> rapporte peu : billets de 10,2 % du PIB de la zone euro, 0,53 % du PIB par an de 2003 à 2025.</li><li>L’inflation allège davantage la dette que les billets, mais seulement si elle surprend ; attendue, elle se paie dans les taux.</li><li>Un <b>défaut</b> fait perdre les créanciers (décote moyenne de 37 % des restructurations étudiées par Cruces et Trebesch) et se paie ensuite en taux ; après 1945, les dettes ont fondu par la croissance, les excédents et l’inflation.</li></ul><p class="renvois"><span class="etq">S’entraîner</span> savoir-faire <a href="#sf-4-1">4.1</a>, <a href="#sf-4-2">4.2</a>, <a href="#sf-4-3">4.3</a> et <a href="#sf-4-4">4.4</a> · exercices <a href="#exercice-9">9</a>, <a href="#exercice-10">10</a>, <a href="#exercice-13">13</a>, <a href="#exercice-16">16</a> et <a href="#exercice-20">20</a></p></section>
+<section class="bloc" id="ess-chiffres"><h2>Chiffres à retenir</h2><div class="chiffres"><div><p class="val">66,6 Md€</p><p class="lib">d’intérêts sur la dette publique en 2025, pour un taux apparent d’environ 2 %</p><p class="sous">2,2 % du PIB ; durée de vie moyenne de la dette : 8,4 ans</p></div><div><p class="val">3 points</p><p class="lib">de PIB : l’effort qui stabiliserait la dette aux conditions de 2025</p><p class="sous">3,0 points, environ 90 Md€</p></div><div><p class="val">17 %</p><p class="lib">de la dette publique française détenue par l’Eurosystème, mi-2026</p><p class="sous">Réserve fédérale : 13,9 % de la dette fédérale</p></div><div><p class="val">10 %</p><p class="lib">du PIB de la zone euro en billets : à 2 % d’inflation, le seigneuriage rapporte environ 0,2 point de PIB</p><p class="sous">10,2 % en 2025</p></div><div><p class="val">× 2,8</p><p class="lib">la taxe inflationniste sur la dette française, rapportée aux intérêts, en 2022-2023</p><p class="sous">292 Md€ contre 104 Md€</p></div></div></section></div></div></section><section class="panneau" role="tabpanel" id="p-vrai-faux" aria-labelledby="t-vrai-faux" hidden><div class="grille g-vf"><aside class="cote"><div class="score"><p class="cote-titre">Score</p><p class="score-txt" aria-live="polite">Aucune réponse pour l’instant.</p><nav class="pastilles" aria-label="Aller à une affirmation"><a href="#vf-1" class="pastille" data-vf="1" aria-label="Affirmation 1">1</a><a href="#vf-2" class="pastille" data-vf="2" aria-label="Affirmation 2">2</a><a href="#vf-3" class="pastille" data-vf="3" aria-label="Affirmation 3">3</a><a href="#vf-4" class="pastille" data-vf="4" aria-label="Affirmation 4">4</a><a href="#vf-5" class="pastille" data-vf="5" aria-label="Affirmation 5">5</a><a href="#vf-6" class="pastille" data-vf="6" aria-label="Affirmation 6">6</a><a href="#vf-7" class="pastille" data-vf="7" aria-label="Affirmation 7">7</a><a href="#vf-8" class="pastille" data-vf="8" aria-label="Affirmation 8">8</a><a href="#vf-9" class="pastille" data-vf="9" aria-label="Affirmation 9">9</a><a href="#vf-10" class="pastille" data-vf="10" aria-label="Affirmation 10">10</a></nav><button type="button" class="act" data-recommencer>Recommencer</button></div></aside><div class="contenu"><ol class="vf">
+<li class="vf-q" id="vf-1" data-vrai="1"><p class="vf-n">1</p><div class="vf-corps"><p class="vf-texte">Un État en déficit primaire peut voir le poids de sa dette dans le PIB baisser.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> Si la croissance nominale dépasse assez le taux, l’effet boule de neige, négatif, l’emporte : de fin 2020 à fin 2023, le ratio français passe de 114,9 % à 109,5 % malgré des déficits primaires.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-1-2">1.2</a> · exercices <a href="#exercice-2">2</a> et <a href="#exercice-11">11</a></p></div></div></li>
+<li class="vf-q" id="vf-2" data-vrai="0"><p class="vf-n">2</p><div class="vf-corps"><p class="vf-texte">Quand les taux de marché montent, le taux payé en moyenne sur la dette monte aussitôt d’autant.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> Seule la dette qui se refinance paie le nouveau taux : environ 1 / 8,4 de la dette de l’État chaque année. Le taux apparent passe de 1,31 % en 2021 à 2,02 % en 2025.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-1-5">1.5</a> · exercice <a href="#exercice-5">5</a></p></div></div></li>
+<li class="vf-q" id="vf-3" data-vrai="1"><p class="vf-n">3</p><div class="vf-corps"><p class="vf-texte">Une inflation qui surprend allège la dette publique aux dépens des prêteurs.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> Le taux a été fixé avant ; la valeur réelle des titres baisse. En 2023 : 144,8 Md€ de taxe inflationniste pour 53,4 Md€ d’intérêts.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-1-4">1.4</a> · exercices <a href="#exercice-4">4</a> et <a href="#exercice-16">16</a></p></div></div></li>
+<li class="vf-q" id="vf-4" data-vrai="0"><p class="vf-n">4</p><div class="vf-corps"><p class="vf-texte">De 2001 à 2025, la hausse du ratio de dette français vient surtout des intérêts.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> Les déficits primaires en expliquent 54,3 points sur 56,0 : les intérêts (+57,4) ont été presque compensés par la croissance en volume (−26,4) et les prix (−34,7).</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-2-1">2.1</a> · exercice <a href="#exercice-11">11</a></p></div></div></li>
+<li class="vf-q" id="vf-5" data-vrai="1"><p class="vf-n">5</p><div class="vf-corps"><p class="vf-texte">En 2025, le taux apparent de la dette française et la croissance de son PIB nominal étaient presque égaux.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> 2,02 % et 1,90 % : le solde qui stabilise la dette est proche de zéro (0,13 % du PIB), et le ratio monte surtout par le déficit primaire.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-2-2">2.2</a> · exercice <a href="#exercice-12">12</a></p></div></div></li>
+<li class="vf-q" id="vf-6" data-vrai="0"><p class="vf-n">6</p><div class="vf-corps"><p class="vf-texte">Quand la banque centrale achète des titres publics, la dette de l’État baisse d’autant.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> L’État doit toujours ses titres, à la banque centrale ; réunis, l’État et la banque centrale doivent autant aux autres, en réserves au lieu de titres.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-3-2">3.2</a> · exercice <a href="#exercice-7">7</a></p></div></div></li>
+<li class="vf-q" id="vf-7" data-vrai="1"><p class="vf-n">7</p><div class="vf-corps"><p class="vf-texte">Quand le taux de dépôt dépasse le rendement de ses titres, la banque centrale perd de l’argent.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> Elle verse sur les réserves plus que ne lui rapportent les titres : revenu monétaire de la Banque de France de −35,4 Md€ de 2023 à 2025 ; la Réserve fédérale ne verse plus rien au Trésor depuis septembre 2022.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-3-3">3.3</a> · exercices <a href="#exercice-8">8</a>, <a href="#exercice-13">13</a> et <a href="#exercice-14">14</a></p></div></div></li>
+<li class="vf-q" id="vf-8" data-vrai="0"><p class="vf-n">8</p><div class="vf-corps"><p class="vf-texte">Effacer les titres détenus par la banque centrale réduit ce que l’État et la banque centrale doivent ensemble aux autres.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> Les titres étaient une dette de l’un envers l’autre ; les réserves créées pour les acheter restent dues aux banques, et rémunérées.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-4-1">4.1</a> · exercice <a href="#exercice-13">13</a></p></div></div></li>
+<li class="vf-q" id="vf-9" data-vrai="0"><p class="vf-n">9</p><div class="vf-corps"><p class="vf-texte">Faire imprimer des billets peut financer un déficit de 5 % du PIB sans forte inflation.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> Avec des billets d’environ 10 % du PIB, il faudrait une inflation proche de 50 % par an, et la demande de billets fondrait : le seigneuriage plafonne bien en dessous.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-4-2">4.2</a> · exercices <a href="#exercice-9">9</a> et <a href="#exercice-20">20</a></p></div></div></li>
+<li class="vf-q" id="vf-10" data-vrai="1"><p class="vf-n">10</p><div class="vf-corps"><p class="vf-texte">Une même dette peut être soutenable ou non selon le taux qu’exigent les prêteurs.</p><p class="vf-choix"><button type="button" class="rep" data-rep="1">Vrai</button><button type="button" class="rep" data-rep="0">Faux</button></p><div class="vf-expl" hidden><p><span class="verdict"></span> Un taux exigé plus haut relève le solde stabilisant au-delà de ce que l’État peut dégager : la crainte d’un défaut peut le provoquer. Un prêteur en dernier ressort crédible supprime ce mauvais équilibre.</p><p class="renvois"><span class="etq">Revoir</span> savoir-faire <a href="#sf-3-4">3.4</a> · exercice <a href="#exercice-15">15</a></p></div></div></li>
+</ol><div class="vf-fin"><p class="score-txt" aria-live="polite">Aucune réponse pour l’instant.</p><button type="button" class="act" data-recommencer>Recommencer</button></div></div></div></section><section class="panneau" role="tabpanel" id="p-savoir-faire" aria-labelledby="t-savoir-faire" hidden><div class="grille g-sf"><aside class="cote"><p class="cote-titre">Parties</p><nav class="cote-nav" aria-label="Parties des savoir-faire"><a href="#sfg-1"><span class="n">1</span><span class="t">Comment évolue une dette ?</span></a><a href="#sfg-2"><span class="n">2</span><span class="t">Où en est la France ?</span></a><a href="#sfg-3"><span class="n">3</span><span class="t">Que font les banques centrales ?</span></a><a href="#sfg-4"><span class="n">4</span><span class="t"><span class="nb">Peut-on</span> annuler la dette ?</span></a></nav><p class="cote-compte">Je sais faire : <span data-cpt-long="sf">0</span> sur 16</p></aside><div class="contenu"><section class="bloc groupe" id="sfg-1"><h3><span class="num">1</span>Comment évolue une dette ?</h3><ol class="sf">
+<li class="sf-i" id="sf-1-1"><input type="checkbox" class="sait" id="k-sf-1-1" aria-label="Je sais faire 1.1"><label class="sf-id" for="k-sf-1-1">1.1</label><div class="sf-c"><label class="sf-quoi" for="k-sf-1-1">Écrire l’équation d’accumulation de la dette et la lire sur des données : intérêts et déficit primaire.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> <span class="k-nom" style="color:#1F6F8B"><var>D</var><sub>t</sub></span> = <span class="k-nom" style="color:#1F6F8B"><var>D</var><sub>t−1</sub></span> + <span class="k-ptf"><var>i</var></span> <span class="k-nom" style="color:#1F6F8B"><var>D</var><sub>t−1</sub></span> + (<span class="k-nom" style="color:#1F6F8B"><var>G</var><sub>t</sub></span> − <span class="k-nom" style="color:#1F6F8B"><var>T</var><sub>t</sub></span>), avec <span class="k-ptf"><var>i</var></span> le taux apparent (intérêts de l’année divisés par la dette de fin d’année précédente), <span class="k-nom" style="color:#1F6F8B"><var>T</var><sub>t</sub></span> les recettes et <span class="k-nom" style="color:#1F6F8B"><var>G</var><sub>t</sub></span> les dépenses hors intérêts (notations du chapitre 4) : <span class="k-nom" style="color:#1F6F8B"><var>G</var><sub>t</sub></span> − <span class="k-nom" style="color:#1F6F8B"><var>T</var><sub>t</sub></span> est le déficit primaire. Le déficit public est la somme des intérêts et du déficit primaire. En pratique, de petits écarts s’y ajoutent (ajustements) : achats d’actifs financiers, trésorerie.</p><p class="sf-piege"><span class="etq">Piège</span> Mettre le déficit public à la place de G − T : il comprend déjà les intérêts, qui seraient comptés deux fois.</p><p class="renvois"><span class="etq">S’entraîner</span> exercice <a href="#exercice-1">1</a></p></div></li>
+<li class="sf-i" id="sf-1-2"><input type="checkbox" class="sait" id="k-sf-1-2" aria-label="Je sais faire 1.2"><label class="sf-id" for="k-sf-1-2">1.2</label><div class="sf-c"><label class="sf-quoi" for="k-sf-1-2">Établir la variation du ratio de dette en part du PIB, et lire l’effet boule de neige.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> En divisant l’accumulation par le PIB, qui croît de γ en valeur : <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t</sub></span> − <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t−1</sub></span> = (<span class="k-ptf"><var>i</var></span> − <span class="k-nom">γ</span>) / (1 + <span class="k-nom">γ</span>) × <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t−1</sub></span> + (<span class="k-nom" style="color:#1F6F8B"><var>G</var><sub>t</sub></span> − <span class="k-nom" style="color:#1F6F8B"><var>T</var><sub>t</sub></span>) / <span class="k-nom"><var>Y</var><sub>t</sub></span>. Le premier terme est l’effet boule de neige : positif quand le taux dépasse la croissance du PIB nominal, il alourdit la dette même sans déficit primaire. Un État en déficit primaire peut voir son ratio baisser si la croissance dépasse assez le taux.</p><p class="sf-piege"><span class="etq">Piège</span> Comparer le taux à la croissance en volume : γ est la croissance nominale, inflation comprise.</p><p class="renvois"><span class="etq">S’entraîner</span> exercices <a href="#exercice-2">2</a>, <a href="#exercice-11">11</a> et <a href="#exercice-17">17</a></p></div></li>
+<li class="sf-i" id="sf-1-3"><input type="checkbox" class="sait" id="k-sf-1-3" aria-label="Je sais faire 1.3"><label class="sf-id" for="k-sf-1-3">1.3</label><div class="sf-c"><label class="sf-quoi" for="k-sf-1-3">Lire de deux façons la condition qui arrête la hausse du ratio : comme une règle, le solde à viser (en primaire et en total) et l’effort qui y mène ; comme une projection, le point d’arrêt du ratio si rien ne change.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Solde stabilisant = (<span class="k-ptf"><var>i</var></span> − <span class="k-nom">γ</span>) / (1 + <span class="k-nom">γ</span>) × <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t−1</sub></span> ; effort = solde stabilisant − (<span class="k-nom" style="color:#1F6F8B"><var>T</var></span> − <span class="k-nom" style="color:#1F6F8B"><var>G</var></span>) / <span class="k-nom"><var>Y</var></span>, en points de PIB. En solde total, le ratio est stable si la dette croît comme le PIB : déficit total qui stabilise = (<span class="k-nom">γ</span>) / (1 + <span class="k-nom">γ</span>) × <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t−1</sub></span>, puisque le déficit total ajoute au déficit primaire les intérêts, <span class="k-ptf"><var>i</var></span> / (1 + <span class="k-nom">γ</span>) × <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t−1</sub></span>. Si le solde primaire et l’écart entre taux et croissance restent constants, le ratio s’arrête là où sa variation est nulle : <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>∞</sub></span> = (1 + <span class="k-nom">γ</span>) / (<span class="k-nom">γ</span> − <span class="k-ptf"><var>i</var></span>) × (<span class="k-nom" style="color:#1F6F8B"><var>G</var></span> − <span class="k-nom" style="color:#1F6F8B"><var>T</var></span>) / <span class="k-nom"><var>Y</var></span>, si la croissance dépasse le taux. Si le taux dépasse la croissance, il n’y a pas de point d’arrêt avec un déficit primaire.</p><p class="sf-piege"><span class="etq">Piège</span> Comparer le solde primaire qui stabilise au déficit total : primaire avec primaire, total avec total.</p><p class="renvois"><span class="etq">S’entraîner</span> exercices <a href="#exercice-3">3</a>, <a href="#exercice-12">12</a> et <a href="#exercice-18">18</a></p></div></li>
+<li class="sf-i" id="sf-1-4"><input type="checkbox" class="sait" id="k-sf-1-4" aria-label="Je sais faire 1.4"><label class="sf-id" for="k-sf-1-4">1.4</label><div class="sf-c"><label class="sf-quoi" for="k-sf-1-4">Distinguer taux nominal et taux réel, et mesurer la taxe inflationniste et le coût réel des intérêts.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> 1 + <span class="k-ptf"><var>i</var></span> = (1 + <span class="k-ptf"><var>r</var></span>)(1 + <span class="k-prix">π</span>) et 1 + <span class="k-nom">γ</span> = (1 + <span class="k-vol"><var>g</var></span>)(1 + <span class="k-prix">π</span>), donc <span class="k-ptf"><var>i</var></span> − <span class="k-nom">γ</span> ≈ <span class="k-ptf"><var>r</var></span> − <span class="k-vol"><var>g</var></span> : si le taux suit l’inflation, l’inflation ne change pas le poids de la dette. L’État doit des euros, et non des biens : quand les prix montent de π, sa dette vaut environ π × dette de moins en biens, ses recettes suivent les prix, et ses prêteurs perdent autant. Cette taxe inflationniste, environ π × dette, mesure ce que l’inflation retire aux prêteurs ; coût réel des intérêts ≈ (<span class="k-ptf"><var>i</var></span> − <span class="k-prix">π</span>) × dette. Seule l’inflation qui surprend, une fois le taux fixé, allège la dette aux dépens des prêteurs.</p><p class="sf-piege"><span class="etq">Piège</span> Lire une hausse des intérêts versés comme une hausse de leur coût : avec l’inflation, leur coût réel peut baisser.</p><p class="renvois"><span class="etq">S’entraîner</span> exercices <a href="#exercice-4">4</a> et <a href="#exercice-16">16</a></p></div></li>
+<li class="sf-i" id="sf-1-5"><input type="checkbox" class="sait" id="k-sf-1-5" aria-label="Je sais faire 1.5"><label class="sf-id" for="k-sf-1-5">1.5</label><div class="sf-c"><label class="sf-quoi" for="k-sf-1-5">Expliquer pourquoi le taux apparent suit le taux de marché avec retard, au rythme du refinancement.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Chaque année, environ 1 / <var>m</var> de la dette arrive à échéance et se refinance au taux de marché <span class="k-ptf"><var>i</var><sub>m</sub></span>, <var>m</var> étant la durée de vie moyenne de la dette : <span class="k-ptf"><var>i</var><sub>t</sub></span> ≈ <span class="k-ptf"><var>i</var><sub>t−1</sub></span> + (<span class="k-ptf"><var>i</var><sub>m</sub></span> − <span class="k-ptf"><var>i</var><sub>t−1</sub></span>) / <var>m</var>. Une dette longue protège d’une hausse des taux et prive d’une baisse.</p><p class="sf-piege"><span class="etq">Piège</span> Confondre le taux apparent, payé en moyenne sur toute la dette, et le taux auquel l’État emprunte aujourd’hui.</p><p class="renvois"><span class="etq">S’entraîner</span> exercices <a href="#exercice-5">5</a> et <a href="#exercice-19">19</a></p></div></li>
+</ol></section>
+<section class="bloc groupe" id="sfg-2"><h3><span class="num">2</span>Où en est la France ?</h3><ol class="sf">
+<li class="sf-i" id="sf-2-1"><input type="checkbox" class="sait" id="k-sf-2-1" aria-label="Je sais faire 2.1"><label class="sf-id" for="k-sf-2-1">2.1</label><div class="sf-c"><label class="sf-quoi" for="k-sf-2-1">Décomposer une variation observée du ratio de dette : solde primaire, effet boule de neige (taux, croissance en volume, prix) et ajustements.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Variation du ratio = − solde primaire + effet boule de neige + ajustements (le résidu). L’effet boule de neige se partage en un terme de taux, <span class="k-ptf"><var>i</var></span> / (1 + <span class="k-nom">γ</span>) × <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t−1</sub></span>, un terme de croissance en volume, − <span class="k-vol"><var>g</var></span> / (1 + <span class="k-nom">γ</span>) × <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t−1</sub></span>, et un terme de prix, − (<span class="k-nom">γ</span> − <span class="k-vol"><var>g</var></span>) / (1 + <span class="k-nom">γ</span>) × <span class="k-nom" style="color:#1F6F8B"><var>d</var><sub>t−1</sub></span>. De 2001 à 2025, les déficits primaires expliquent 54,3 des 56,0 points de hausse du ratio français.</p><p class="sf-piege"><span class="etq">Piège</span> Attribuer la hausse de la dette aux seuls intérêts : la croissance et les prix les ont presque compensés.</p><p class="renvois"><span class="etq">S’entraîner</span> exercice <a href="#exercice-11">11</a></p></div></li>
+<li class="sf-i" id="sf-2-2"><input type="checkbox" class="sait" id="k-sf-2-2" aria-label="Je sais faire 2.2"><label class="sf-id" for="k-sf-2-2">2.2</label><div class="sf-c"><label class="sf-quoi" for="k-sf-2-2">Comparer sur données le taux apparent, le taux de marché et la croissance nominale, et en déduire le sens de l’effet boule de neige.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Depuis 1979, le taux apparent français a dépassé la croissance nominale 27 années sur 47. En 2025, les deux sont presque égaux (2,02 % et 1,90 %) ; le taux à dix ans, 4,89 % en octobre 2026, est bien au-dessus du taux apparent, que le refinancement rapproche peu à peu du marché.</p><p class="sf-piege"><span class="etq">Piège</span> Juger la charge future de la dette sur le taux apparent d’aujourd’hui : il reflète les taux d’il y a plusieurs années.</p><p class="renvois"><span class="etq">S’entraîner</span> exercice <a href="#exercice-11">11</a></p></div></li>
+<li class="sf-i" id="sf-2-3"><input type="checkbox" class="sait" id="k-sf-2-3" aria-label="Je sais faire 2.3"><label class="sf-id" for="k-sf-2-3">2.3</label><div class="sf-c"><label class="sf-quoi" for="k-sf-2-3">Lire la dette française comme un prêteur : de combien elle monte, l’effort qui l’arrêterait (en points de PIB et en milliards), ce qu’y ajoute un point de taux, l’écart de taux exigé.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> France, 2025 : solde stabilisant 0,13 % du PIB, solde primaire −2,87 %, effort de 3,0 points, environ 90 Md€, à peu près la hausse annuelle du ratio. En solde total, un déficit de 2,1 % du PIB aurait stabilisé la dette, contre 5,1 % ; dernier excédent primaire : 2001. Une fois toute la dette refinancée, un point de taux en plus demande <span class="k-nom" style="color:#1F6F8B"><var>d</var></span> / (1 + <span class="k-nom">γ</span>) point de PIB de solde primaire : 1,12 point avec une dette de 115,7 % et une croissance de 3,2 %, environ 34 Md€ par an. En octobre 2026, la France emprunte à dix ans 147 points de base au-dessus de l’Allemagne, plus que l’Italie (126) depuis août 2026 : la même règle chiffre ce que coûte la méfiance des prêteurs.</p><p class="sf-piege"><span class="etq">Piège</span> Oublier de convertir des points de PIB en milliards avec le PIB de la bonne année.</p><p class="renvois"><span class="etq">S’entraîner</span> exercice <a href="#exercice-12">12</a></p></div></li>
+</ol></section>
+<section class="bloc groupe" id="sfg-3"><h3><span class="num">3</span>Que font les banques centrales ?</h3><ol class="sf">
+<li class="sf-i" id="sf-3-1"><input type="checkbox" class="sait" id="k-sf-3-1" aria-label="Je sais faire 3.1"><label class="sf-id" for="k-sf-3-1">3.1</label><div class="sf-c"><label class="sf-quoi" for="k-sf-3-1">Dire ce que visent les outils non conventionnels, et expliquer pourquoi des taux courts annoncés et des achats de titres font baisser les taux longs.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Quand le taux directeur est au plancher : annoncer des taux bas pour longtemps, acheter massivement des titres longs, prêter longtemps aux banques, promettre d’acheter les titres d’un pays attaqué ; la BCE a aussi porté son taux de dépôt sous zéro. Prêter deux ans d’un coup doit rapporter à peu près comme prêter un an puis encore un an : le taux à deux ans est la moyenne du taux d’aujourd’hui et du taux attendu l’an prochain, plus une prime. Plus généralement, un taux à <var>n</var> ans vaut à peu près la moyenne des taux à un an attendus, plus une prime de terme : <span class="k-ptf"><var>i</var><sub>L</sub></span> ≈ (<span class="k-ptf"><var>i</var><sub>1</sub></span> + … + <span class="k-ptf"><var>i</var><sub>n</sub></span>) / <var>n</var> + <span class="k-ptf">φ</span>. Les indications abaissent les taux attendus ; les achats de titres longs abaissent la prime : la banque centrale retire ces titres du marché, et les investisseurs, qui ont moins de risque à porter, acceptent un rendement plus bas. Les prêts à trois ans assurent aux banques un financement bon marché, qu’elles peuvent répercuter sur leurs crédits. La banque centrale n’achète, en règle générale, que des titres notés BBB− au moins (programme de 2015 ; exceptions pour un pays sous programme d’aide et, en 2020, pour la Grèce).</p><p class="sf-piege"><span class="etq">Piège</span> Croire que la banque centrale fixe directement le taux à dix ans : elle agit sur ce que les prêteurs attendent et sur la prime.</p><p class="renvois"><span class="etq">S’entraîner</span> exercice <a href="#exercice-6">6</a></p></div></li>
+<li class="sf-i" id="sf-3-2"><input type="checkbox" class="sait" id="k-sf-3-2" aria-label="Je sais faire 3.2"><label class="sf-id" for="k-sf-3-2">3.2</label><div class="sf-c"><label class="sf-quoi" for="k-sf-3-2">Écrire un achat de titres publics dans les bilans de l’État et de la banque centrale réunis : ce qu’ils doivent ensemble aux autres ne change pas, sa durée raccourcit.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> La banque centrale paie les titres en réserves, qu’elle crée. La dette de l’État ne change pas : il la doit à la banque centrale. Réunis, l’État et la banque centrale doivent aux autres les titres détenus par le privé plus les réserves : un titre à long terme et à taux fixe est devenu une dette à vue, rémunérée au taux de dépôt. Le resserrement quantitatif fait l’inverse : la banque centrale ne remplace plus les titres échus ; l’État les rembourse avec ce qu’il emprunte à des investisseurs privés, dont les banques paient en réserves, et le titre et ces réserves disparaissent ensemble.</p><p class="sf-piege"><span class="etq">Piège</span> Dire que l’achat réduit la dette publique : il change son détenteur, pas son montant.</p><p class="renvois"><span class="etq">S’entraîner</span> exercices <a href="#exercice-7">7</a>, <a href="#exercice-13">13</a> et <a href="#exercice-14">14</a></p></div></li>
+<li class="sf-i" id="sf-3-3"><input type="checkbox" class="sait" id="k-sf-3-3" aria-label="Je sais faire 3.3"><label class="sf-id" for="k-sf-3-3">3.3</label><div class="sf-c"><label class="sf-quoi" for="k-sf-3-3">Calculer le résultat d’une banque centrale qui détient des titres publics payés en réserves, et dire qui supporte une perte.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Résultat ≈ (<span class="k-ptf"><var>i</var><sub>T</sub></span> − <span class="k-ptf"><var>i</var><sub>R</sub></span>) × <span class="k-nom"><var>T</var></span>, avec <span class="k-ptf"><var>i</var><sub>T</sub></span> le taux des titres, fixé à l’achat, et <span class="k-ptf"><var>i</var><sub>R</sub></span> le taux des réserves, celui du jour. Emprunter au jour le jour pour prêter long à taux fixe rapporte tant que les taux restent bas et coûte quand ils montent : en 2025, les titres de la Banque de France lui rapportent 0,68 %, ses dépôts lui coûtent 2,26 %. Le bénéfice revient à l’État ; une perte réduit les fonds propres de la banque centrale, et l’État ne reçoit plus rien tant qu’elle n’est pas comblée (l’« actif différé » de la Réserve fédérale depuis 2022). Les prêts longs de la BCE aux banques en sont un exemple : prêtés jusqu’à −1 % de 2020 à 2022, puis à la moyenne du taux de dépôt sur leur durée, ils rapportaient sans risque aux banques quand les taux sont remontés, jusqu’au changement de règle du 27 octobre 2022 ; l’encours est passé de 2 116 Md€ à 1 321 Md€ en cinq semaines.</p><p class="sf-piege"><span class="etq">Piège</span> Croire qu’une perte de la banque centrale ne coûte rien à l’État : il perd les bénéfices qu’elle lui versait.</p><p class="renvois"><span class="etq">S’entraîner</span> exercices <a href="#exercice-8">8</a>, <a href="#exercice-13">13</a> et <a href="#exercice-14">14</a></p></div></li>
+<li class="sf-i" id="sf-3-4"><input type="checkbox" class="sait" id="k-sf-3-4" aria-label="Je sais faire 3.4"><label class="sf-id" for="k-sf-3-4">3.4</label><div class="sf-c"><label class="sf-quoi" for="k-sf-3-4">Expliquer comment une même dette peut avoir deux équilibres, et ce qu’apporte un filet de sécurité comme l’OMT ou le TPI.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Si les prêteurs ont confiance, ils demandent un taux bas et la dette reste stable avec peu d’effort ; s’ils craignent un défaut, le taux exigé relève le solde stabilisant au-delà de ce que l’État peut dégager, et la crainte se réalise. Une banque centrale qui s’engage à acheter les titres d’un État sous conditions fait disparaître le mauvais équilibre : l’annonce de juillet et de septembre 2012 a suffi à faire reculer les écarts de taux, sans achat. Ces filets ont des conditions : un programme européen pour les OMT ; pour le TPI (2022), notamment une trajectoire de dette jugée soutenable et le respect des règles budgétaires européennes. Un État dont la dette dérape peut perdre ce soutien.</p><p class="sf-piege"><span class="etq">Piège</span> Conclure qu’un écart de taux élevé mesure toujours la solvabilité de l’État : il peut mesurer une peur qui s’auto-réalise.</p><p class="renvois"><span class="etq">S’entraîner</span> exercice <a href="#exercice-15">15</a></p></div></li>
+</ol></section>
+<section class="bloc groupe" id="sfg-4"><h3><span class="num">4</span><span class="nb">Peut-on</span> annuler la dette ?</h3><ol class="sf">
+<li class="sf-i" id="sf-4-1"><input type="checkbox" class="sait" id="k-sf-4-1" aria-label="Je sais faire 4.1"><label class="sf-id" for="k-sf-4-1">4.1</label><div class="sf-c"><label class="sf-quoi" for="k-sf-4-1">Écrire un effacement des titres de la banque centrale dans les bilans réunis de l’État et de la banque centrale, et dire qui paierait les intérêts des réserves.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Effacer supprime une dette de l’État envers la banque centrale : la dette au sens de Maastricht baisse, les fonds propres de la banque centrale aussi, mais les réserves restent dues aux banques. Ce que l’ensemble doit aux autres ne change pas, ni les intérêts qu’il paie. Trois issues : la banque centrale continue de rémunérer les réserves, et l’État ne gagne rien ; elle cesse, et le taux du marché tombe vers zéro ; elle les gèle en réserves obligatoires sans intérêt (aujourd’hui, chaque banque doit garder sur son compte à la banque centrale 1 % de certains passifs, surtout les dépôts de ses clients, sans intérêt depuis le 20 septembre 2023), comme le propose l’Institut Rousseau (N. Dufrêne, août 2026), et les banques paient : 12,2 Md€ par an au taux de 2,5 %, selon Q. Vandeweyer, qui ajoute que les banques reversant presque tout à leurs déposants, la charge retomberait sur leurs clients et propriétaires (en 2023, 3,15 % versés sur les dépôts des sociétés financières, fonds et assureurs, 3,31 % reçus sur les réserves). La BCE juge l’effacement contraire à l’article 123 du traité ; l’Institut Rousseau le conteste. Ordre de grandeur : l’État cesserait de verser environ 3,3 Md€ d’intérêts par an à la Banque de France (488 Md€ × 0,68 %) ; environ 0,1 point de taux en plus sur toute sa dette suffirait, à terme, à effacer ce gain.</p><p class="sf-piege"><span class="etq">Piège</span> Oublier les réserves créées pour payer les titres : elles sont une dette de la banque centrale, qui porte intérêt.</p><p class="renvois"><span class="etq">S’entraîner</span> exercice <a href="#exercice-13">13</a></p></div></li>
+<li class="sf-i" id="sf-4-2"><input type="checkbox" class="sait" id="k-sf-4-2" aria-label="Je sais faire 4.2"><label class="sf-id" for="k-sf-4-2">4.2</label><div class="sf-c"><label class="sf-quoi" for="k-sf-4-2">Mesurer le seigneuriage et le comparer au déficit.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Chaque année, il faut davantage de billets ; la banque centrale les fabrique pour presque rien et les échange contre des actifs qui rapportent, alors qu’un billet ne rapporte rien et n’est jamais remboursé. Seigneuriage en part du PIB = hausse des billets en circulation / PIB, à peu près <span class="k-prix">π</span> × billets / PIB si les billets suivent les prix. Zone euro, 2003-2025 : 0,53 % du PIB par an ; billets de 10,2 % du PIB en 2025.</p><p class="sf-piege"><span class="etq">Piège</span> Compter les réserves dans la base du seigneuriage : elles rapportent le taux de dépôt aux banques, les billets ne rapportent rien.</p><p class="renvois"><span class="etq">S’entraîner</span> exercices <a href="#exercice-9">9</a> et <a href="#exercice-20">20</a></p></div></li>
+<li class="sf-i" id="sf-4-3"><input type="checkbox" class="sait" id="k-sf-4-3" aria-label="Je sais faire 4.3"><label class="sf-id" for="k-sf-4-3">4.3</label><div class="sf-c"><label class="sf-quoi" for="k-sf-4-3">Comparer les deux assiettes de la taxe inflationniste, billets et dette, et dire pourquoi l’inflation n’allège la dette que si elle surprend.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Un point d’inflation de plus retire environ billets / PIB point de PIB aux détenteurs de billets, et dette / PIB point aux détenteurs de titres à taux fixe. Pour garder leur pouvoir d’achat, les ménages doivent détenir plus de billets, que la banque centrale émet contre des titres : ce gain revient à l’État. Sur la dette, l’État doit des euros, qui valent moins en biens. Attendue, l’inflation pousse chacun à garder moins de billets et les prêteurs à exiger des taux plus hauts : le gain disparaît à mesure que la dette se refinance. Les titres indexés sur l’inflation y échappent.</p><p class="sf-piege"><span class="etq">Piège</span> Croire qu’une inflation durable fond la dette : les taux la rattrapent, au rythme du refinancement.</p><p class="renvois"><span class="etq">S’entraîner</span> exercices <a href="#exercice-16">16</a> et <a href="#exercice-20">20</a></p></div></li>
+<li class="sf-i" id="sf-4-4"><input type="checkbox" class="sait" id="k-sf-4-4" aria-label="Je sais faire 4.4"><label class="sf-id" for="k-sf-4-4">4.4</label><div class="sf-c"><label class="sf-quoi" for="k-sf-4-4">Calculer la perte des créanciers après une décote et la dette qui reste ; dire qui perd et ce que coûte un défaut.</label><p class="sf-outil"><span class="etq">Règle et exemple</span> Perte = décote × dette restructurée ; dette après = dette − perte. Depuis 1960, 160 États sur 215 ont fait défaut au moins une fois ; après une forte décote, les taux restent plus hauts des années. En France, 57,5 % de la dette de l’État est détenue hors de France ; le reste surtout par des banques et des assureurs, donc par les épargnants.</p><p class="sf-piege"><span class="etq">Piège</span> Appliquer la décote à toute la dette alors qu’une partie seulement est restructurée.</p><p class="renvois"><span class="etq">S’entraîner</span> exercice <a href="#exercice-10">10</a></p></div></li>
+</ol></section></div></div></section><section class="panneau" role="tabpanel" id="p-exercices" aria-labelledby="t-exercices" hidden><div class="grille g-ex"><aside class="cote"><p class="cote-titre">Niveau 1 · Appliquer une formule</p><nav class="cote-nav" aria-label="Exercices du niveau 1"><a href="#exercice-1" data-ex="1"><span class="n">1</span><span class="t">La dette publique française de 2023 à 2024</span></a><a href="#exercice-2" data-ex="2"><span class="n">2</span><span class="t">Le poids de la dette d’un État en déficit</span></a><a href="#exercice-3" data-ex="3"><span class="n">3</span><span class="t">Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</span></a><a href="#exercice-4" data-ex="4"><span class="n">4</span><span class="t">Les intérêts de 2019 et de 2024 en termes réels</span></a><a href="#exercice-5" data-ex="5"><span class="n">5</span><span class="t">Le taux apparent d’une dette qui se refinance</span></a><a href="#exercice-6" data-ex="6"><span class="n">6</span><span class="t">Taux longs, indications sur les taux et achats de titres</span></a><a href="#exercice-7" data-ex="7"><span class="n">7</span><span class="t">Une banque centrale achète des titres publics</span></a><a href="#exercice-8" data-ex="8"><span class="n">8</span><span class="t">Le rendement et le coût des titres de la Banque de France</span></a><a href="#exercice-9" data-ex="9"><span class="n">9</span><span class="t">Le seigneuriage de la zone euro en 2025</span></a><a href="#exercice-10" data-ex="10"><span class="n">10</span><span class="t">Une restructuration de dette</span></a></nav><p class="cote-titre">Niveau 2 · Enchaîner deux raisonnements</p><nav class="cote-nav" aria-label="Exercices du niveau 2"><a href="#exercice-11" data-ex="11"><span class="n">11</span><span class="t">La France en 2020 et en 2022, deux façons de faire bouger le ratio</span></a><a href="#exercice-12" data-ex="12"><span class="n">12</span><span class="t">L’effort qui stabiliserait la dette française, selon le taux</span></a><a href="#exercice-13" data-ex="13"><span class="n">13</span><span class="t">Un achat de titres, puis leur effacement</span></a></nav><p class="cote-titre">Niveau 3 · Raisonner sur des données réelles</p><nav class="cote-nav" aria-label="Exercices du niveau 3"><a href="#exercice-14" data-ex="14"><span class="n">14</span><span class="t">L’Eurosystème et la dette française, de 2019 à 2025</span></a><a href="#exercice-15" data-ex="15"><span class="n">15</span><span class="t">L’Italie de 2011 à 2013, deux équilibres pour une même dette ?</span></a><a href="#exercice-16" data-ex="16"><span class="n">16</span><span class="t">La France de 1938 à 1950, une dette qui a fondu</span></a></nav><p class="cote-titre">Niveau 4 · Aller plus loin</p><nav class="cote-nav" aria-label="Exercices du niveau 4"><a href="#exercice-17" data-ex="17"><span class="n">17</span><span class="t">Démontrer la formule du ratio de dette</span></a><a href="#exercice-18" data-ex="18"><span class="n">18</span><span class="t">Le point d’arrêt du ratio et la vitesse à laquelle on s’en approche</span></a><a href="#exercice-19" data-ex="19"><span class="n">19</span><span class="t">Pourquoi le taux apparent comble un <span class="nb">m-ième</span> de l’écart chaque année</span></a><a href="#exercice-20" data-ex="20"><span class="n">20</span><span class="t">Jusqu’où l’inflation <span class="nb">rapporte-t-elle</span> sur les billets ?</span></a></nav></aside><div class="contenu"><label class="ex-choix"><span class="etq">Exercice</span><select aria-label="Choisir un exercice" data-prefixe="exercice"><optgroup label="Niveau 1 · Appliquer une formule"><option value="1">1. La dette publique française de 2023 à 2024</option><option value="2">2. Le poids de la dette d&#x27;un État en déficit</option><option value="3">3. Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</option><option value="4">4. Les intérêts de 2019 et de 2024 en termes réels</option><option value="5">5. Le taux apparent d&#x27;une dette qui se refinance</option><option value="6">6. Taux longs, indications sur les taux et achats de titres</option><option value="7">7. Une banque centrale achète des titres publics</option><option value="8">8. Le rendement et le coût des titres de la Banque de France</option><option value="9">9. Le seigneuriage de la zone euro en 2025</option><option value="10">10. Une restructuration de dette</option></optgroup><optgroup label="Niveau 2 · Enchaîner deux raisonnements"><option value="11">11. La France en 2020 et en 2022, deux façons de faire bouger le ratio</option><option value="12">12. L&#x27;effort qui stabiliserait la dette française, selon le taux</option><option value="13">13. Un achat de titres, puis leur effacement</option></optgroup><optgroup label="Niveau 3 · Raisonner sur des données réelles"><option value="14">14. L&#x27;Eurosystème et la dette française, de 2019 à 2025</option><option value="15">15. L&#x27;Italie de 2011 à 2013, deux équilibres pour une même dette ?</option><option value="16">16. La France de 1938 à 1950, une dette qui a fondu</option></optgroup><optgroup label="Niveau 4 · Aller plus loin"><option value="17">17. Démontrer la formule du ratio de dette</option><option value="18">18. Le point d&#x27;arrêt du ratio et la vitesse à laquelle on s&#x27;en approche</option><option value="19">19. Pourquoi le taux apparent comble un m-ième de l&#x27;écart chaque année</option><option value="20">20. Jusqu&#x27;où l&#x27;inflation <span class="nb">rapporte-t-elle</span> sur les billets ?</option></optgroup></select></label>
+<article class="ex" id="ex-1" data-num="1" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 1 · niveau 1, appliquer</p><h2>La dette publique française de 2023 à 2024</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-1">1.1</a> · données observées</p></header>
+<div class="enonce"><p>Administrations publiques françaises, en milliards d’euros.</p><div class="tab"><table class="d"><thead><tr><th>France</th><th>Milliards d’euros</th></tr></thead><tbody><tr><td>Dette fin 2023</td><td><span class="k-nom" style="color:#1F6F8B">3 103,2</span></td></tr><tr><td>Intérêts versés en 2024</td><td><span class="k-moins">60,1</span></td></tr><tr><td>Solde public de 2024</td><td><span class="k-nom" style="color:#1F6F8B">−169,1</span></td></tr><tr><td>Dette fin 2024</td><td><span class="k-nom" style="color:#1F6F8B">3 306,1</span></td></tr></tbody></table></div></div><ol class="q">
+<li id="q-1a"><span class="let">a</span><div class="qt"><p>Calculez le solde primaire de 2024.</p></div></li>
+<li id="q-1b"><span class="let">b</span><div class="qt"><p>Avec l’équation d’accumulation, quelle dette fin 2024 <span class="nb">obtiendrait-on</span> sans ajustements ? Que valent les ajustements ?</p></div></li>
+<li id="q-1c"><span class="let">c</span><div class="qt"><p>Quelle part de la hausse de la dette de 2024 les intérêts <span class="nb">représentent-ils</span> ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Eurostat, gov_10dd_edpt1 (notification d’avril 2026), intérêts Sifim compris ; PIB : Insee, comptes nationaux (mai 2026).</p>
+<p class="vers-corrige"><a href="#corrige-1">Corrigé de l’exercice 1</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><span></span><a class="suiv" href="#exercice-2"><span class="dir">Exercice 2</span>Le poids de la dette d’un État en déficit</a></nav></article>
+<article class="ex" id="ex-2" data-num="2" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 2 · niveau 1, appliquer</p><h2>Le poids de la dette d’un État en déficit</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-2">1.2</a> · exemple fictif</p></header>
+<div class="enonce"><p>Un État a une dette de <span class="k-nom" style="color:#1F6F8B">90 %</span> du PIB. Son taux apparent est de <span class="k-ptf">3 %</span>, la croissance de son PIB nominal de <span class="k-nom">5 %</span>, et son déficit primaire de <span class="k-nom" style="color:#1F6F8B">2 %</span> du PIB.</p></div><ol class="q">
+<li id="q-2a"><span class="let">a</span><div class="qt"><p>Calculez l’effet boule de neige, puis la variation du ratio de dette.</p></div></li>
+<li id="q-2b"><span class="let">b</span><div class="qt"><p>Même question si la croissance nominale passe à 7 %, le reste étant inchangé.</p></div></li>
+<li id="q-2c"><span class="let">c</span><div class="qt"><p>Expliquez en une phrase comment un État en déficit primaire peut voir le poids de sa dette baisser.</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exemple fictif.</p>
+<p class="vers-corrige"><a href="#corrige-2">Corrigé de l’exercice 2</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-1"><span class="dir">Exercice 1</span>La dette publique française de 2023 à 2024</a><a class="suiv" href="#exercice-3"><span class="dir">Exercice 3</span>Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</a></nav></article>
+<article class="ex" id="ex-3" data-num="3" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 3 · niveau 1, appliquer</p><h2>Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-3">1.3</a> · données observées</p></header>
+<div class="enonce"><p>Données de 2025 ; la dette est celle de fin 2024, en % du PIB.</p><div class="tab"><table class="d"><thead><tr><th>2025</th><th>Taux apparent (%)</th><th>Croissance nominale (%)</th><th>Dette fin 2024 (% du PIB)</th><th>Solde primaire (% du PIB)</th></tr></thead><tbody><tr><td>Belgique</td><td><span class="k-ptf">2,22</span></td><td><span class="k-nom">3,57</span></td><td><span class="k-nom" style="color:#1F6F8B">103,9</span></td><td><span class="k-nom" style="color:#1F6F8B">−2,95</span></td></tr><tr><td>Allemagne</td><td><span class="k-ptf">1,84</span></td><td><span class="k-nom">3,26</span></td><td><span class="k-nom" style="color:#1F6F8B">62,2</span></td><td><span class="k-nom" style="color:#1F6F8B">−1,56</span></td></tr><tr><td>Espagne</td><td><span class="k-ptf">2,49</span></td><td><span class="k-nom">5,82</span></td><td><span class="k-nom" style="color:#1F6F8B">101,6</span></td><td><span class="k-nom" style="color:#1F6F8B">0,00</span></td></tr></tbody></table></div></div><ol class="q">
+<li id="q-3a"><span class="let">a</span><div class="qt"><p>Calculez le solde primaire qui aurait stabilisé la dette de chaque pays.</p></div></li>
+<li id="q-3b"><span class="let">b</span><div class="qt"><p>Dans quels pays le ratio de dette <span class="nb">monte-t-il</span> ? De combien le solde primaire s’<span class="nb">écarte-t-il</span> du solde stabilisant ?</p></div></li>
+<li id="q-3c"><span class="let">c</span><div class="qt"><p>Pourquoi l’Espagne <span class="nb">peut-elle</span> stabiliser sa dette avec un déficit primaire, alors que sa dette est proche de celle de la Belgique ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Commission européenne, AMECO (printemps 2026).</p>
+<p class="vers-corrige"><a href="#corrige-3">Corrigé de l’exercice 3</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-2"><span class="dir">Exercice 2</span>Le poids de la dette d’un État en déficit</a><a class="suiv" href="#exercice-4"><span class="dir">Exercice 4</span>Les intérêts de 2019 et de 2024 en termes réels</a></nav></article>
+<article class="ex" id="ex-4" data-num="4" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 4 · niveau 1, appliquer</p><h2>Les intérêts de 2019 et de 2024 en termes réels</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-4">1.4</a> · données observées</p></header>
+<div class="enonce"><p>Administrations publiques françaises.</p><div class="tab"><table class="d"><thead><tr><th>France</th><th>2019</th><th>2024</th></tr></thead><tbody><tr><td>Intérêts versés (Md€)</td><td><span class="k-moins">36,9</span></td><td><span class="k-moins">60,1</span></td></tr><tr><td>Inflation (%)</td><td><span class="k-prix">1,1</span></td><td><span class="k-prix">2,0</span></td></tr><tr><td>Dette de fin d’année précédente (Md€)</td><td><span class="k-nom" style="color:#1F6F8B">2 320,7</span></td><td><span class="k-nom" style="color:#1F6F8B">3 103,2</span></td></tr></tbody></table></div></div><ol class="q">
+<li id="q-4a"><span class="let">a</span><div class="qt"><p>Calculez la taxe inflationniste sur la dette chaque année.</p></div></li>
+<li id="q-4b"><span class="let">b</span><div class="qt"><p>Calculez le coût réel des intérêts chaque année.</p></div></li>
+<li id="q-4c"><span class="let">c</span><div class="qt"><p>Les intérêts versés ont augmenté de 2019 à 2024. Leur coût réel aussi ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Eurostat, gov_10dd_edpt1 (notification d’avril 2026), intérêts Sifim compris ; PIB : Insee, comptes nationaux (mai 2026). Insee, indice des prix à la consommation, moyenne annuelle (série 011814639).</p>
+<p class="vers-corrige"><a href="#corrige-4">Corrigé de l’exercice 4</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-3"><span class="dir">Exercice 3</span>Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</a><a class="suiv" href="#exercice-5"><span class="dir">Exercice 5</span>Le taux apparent d’une dette qui se refinance</a></nav></article>
+<article class="ex" id="ex-5" data-num="5" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 5 · niveau 1, appliquer</p><h2>Le taux apparent d’une dette qui se refinance</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-5">1.5</a> · exemple fictif</p></header>
+<div class="enonce"><p>Un État doit <span class="k-nom" style="color:#1F6F8B">1 500</span> milliards. Le taux apparent de sa dette est de <span class="k-ptf">1,5 %</span>. Le taux de marché monte d’un coup à <span class="k-ptf">4 %</span> et y reste. La durée de vie moyenne de la dette est de six ans.</p></div><ol class="q">
+<li id="q-5a"><span class="let">a</span><div class="qt"><p>Quelle part de la dette se refinance chaque année, environ ? Que devient le taux apparent après un an, puis après deux ans ?</p></div></li>
+<li id="q-5b"><span class="let">b</span><div class="qt"><p>À dette inchangée, de combien les intérêts <span class="nb">augmentent-ils</span> la première année ?</p></div></li>
+<li id="q-5c"><span class="let">c</span><div class="qt"><p>Pourquoi un État dont la dette est longue <span class="nb">est-il</span> protégé d’une hausse des taux, et privé d’une baisse ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exemple fictif.</p>
+<p class="vers-corrige"><a href="#corrige-5">Corrigé de l’exercice 5</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-4"><span class="dir">Exercice 4</span>Les intérêts de 2019 et de 2024 en termes réels</a><a class="suiv" href="#exercice-6"><span class="dir">Exercice 6</span>Taux longs, indications sur les taux et achats de titres</a></nav></article>
+<article class="ex" id="ex-6" data-num="6" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 6 · niveau 1, appliquer</p><h2>Taux longs, indications sur les taux et achats de titres</h2><p class="ex-meta">Savoir-faire <a href="#sf-3-1">3.1</a> · exemple fictif</p></header>
+<div class="enonce"><p>Les investisseurs attendent des taux à un an de <span class="k-ptf">2,5 %</span>, <span class="k-ptf">2,0 %</span>, <span class="k-ptf">1,5 %</span>, <span class="k-ptf">1,5 %</span> et <span class="k-ptf">2,0 %</span> pour les cinq années à venir. La prime de terme du taux à cinq ans est de <span class="k-ptf">0,4 point</span>.</p></div><ol class="q">
+<li id="q-6a"><span class="let">a</span><div class="qt"><p>Calculez le taux à cinq ans.</p></div></li>
+<li id="q-6b"><span class="let">b</span><div class="qt"><p>La banque centrale annonce qu’elle gardera son taux à 1 % pendant deux ans, et les investisseurs la croient : les deux premiers taux attendus passent à 1 %. Que devient le taux à cinq ans ?</p></div></li>
+<li id="q-6c"><span class="let">c</span><div class="qt"><p>Elle achète en plus des titres à cinq ans, et la prime tombe à 0,1 point. Que devient le taux à cinq ans ? Pourquoi un État qui emprunte à cinq ans y <span class="nb">gagne-t-il</span> ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exemple fictif.</p>
+<p class="vers-corrige"><a href="#corrige-6">Corrigé de l’exercice 6</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-5"><span class="dir">Exercice 5</span>Le taux apparent d’une dette qui se refinance</a><a class="suiv" href="#exercice-7"><span class="dir">Exercice 7</span>Une banque centrale achète des titres publics</a></nav></article>
+<article class="ex" id="ex-7" data-num="7" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 7 · niveau 1, appliquer</p><h2>Une banque centrale achète des titres publics</h2><p class="ex-meta">Savoir-faire <a href="#sf-3-2">3.2</a> · exemple fictif</p></header>
+<div class="enonce"><p>La banque Delta détient <span class="k-nom" style="color:#1F6F8B">80</span> milliards de titres de l’État, financés par <span class="k-nom">80</span> de dépôts de ses clients. La banque centrale lui achète tous ces titres.</p></div><ol class="q">
+<li id="q-7a"><span class="let">a</span><div class="qt"><p>Écrivez la dette de l’État, le bilan de Delta et celui de la banque centrale, avant puis après l’achat.</p></div></li>
+<li id="q-7b"><span class="let">b</span><div class="qt"><p>Que deviennent la dette de l’État, la part détenue par la banque centrale et les réserves des banques ?</p></div></li>
+<li id="q-7c"><span class="let">c</span><div class="qt"><p>Que doivent ensemble l’État et la banque centrale aux autres agents, avant et après ? Qu’<span class="nb">est-ce</span> qui a changé ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exemple fictif.</p>
+<p class="vers-corrige"><a href="#corrige-7">Corrigé de l’exercice 7</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-6"><span class="dir">Exercice 6</span>Taux longs, indications sur les taux et achats de titres</a><a class="suiv" href="#exercice-8"><span class="dir">Exercice 8</span>Le rendement et le coût des titres de la Banque de France</a></nav></article>
+<article class="ex" id="ex-8" data-num="8" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 8 · niveau 1, appliquer</p><h2>Le rendement et le coût des titres de la Banque de France</h2><p class="ex-meta">Savoir-faire <a href="#sf-3-3">3.3</a> · données et exemple</p></header>
+<div class="enonce"><p>En 2025, les titres détenus par la Banque de France pour la politique monétaire lui rapportent en moyenne <span class="k-ptf">0,68 %</span> ; les dépôts des banques chez elle lui coûtent <span class="k-ptf">2,26 %</span>. Son revenu monétaire de 2025 est de <span class="k-moins">−5,2 Md€</span> (publié).</p><p>Hypothèse de l’exercice : <span class="k-nom">600</span> milliards de titres, financés par autant de réserves.</p></div><ol class="q">
+<li id="q-8a"><span class="let">a</span><div class="qt"><p>Calculez le résultat de l’année sur ces titres, sous l’hypothèse de l’exercice.</p></div></li>
+<li id="q-8b"><span class="let">b</span><div class="qt"><p>Le revenu monétaire publié est moins négatif. Donnez une raison.</p></div></li>
+<li id="q-8c"><span class="let">c</span><div class="qt"><p>Sous quel taux de dépôt ces titres <span class="nb">redeviendraient-ils</span> rentables ? Qui supporte la perte en attendant ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Banque de France, « Comprendre les comptes 2025 » (mars 2026), p. 8 à 11. Montant de 600 Md€ : hypothèse de l’exercice.</p>
+<p class="vers-corrige"><a href="#corrige-8">Corrigé de l’exercice 8</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-7"><span class="dir">Exercice 7</span>Une banque centrale achète des titres publics</a><a class="suiv" href="#exercice-9"><span class="dir">Exercice 9</span>Le seigneuriage de la zone euro en 2025</a></nav></article>
+<article class="ex" id="ex-9" data-num="9" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 9 · niveau 1, appliquer</p><h2>Le seigneuriage de la zone euro en 2025</h2><p class="ex-meta">Savoir-faire <a href="#sf-4-2">4.2</a> · données observées</p></header>
+<div class="enonce"><p>Billets en circulation dans la zone euro : <span class="k-nom">1 588</span> milliards d’euros fin 2024, <span class="k-nom">1 620</span> fin 2025. PIB de la zone euro en 2025 : <span class="k-nom">15 853</span> milliards. Déficit public de la France en 2025 : <span class="k-nom" style="color:#1F6F8B">5,1 %</span> du PIB.</p></div><ol class="q">
+<li id="q-9a"><span class="let">a</span><div class="qt"><p>Calculez le seigneuriage de 2025, en % du PIB, et la part des billets dans le PIB.</p></div></li>
+<li id="q-9b"><span class="let">b</span><div class="qt"><p>Si les billets restaient à cette part du PIB, quelle inflation <span class="nb">faudrait-il</span> pour que le seigneuriage couvre un déficit de la taille du déficit français ?</p></div></li>
+<li id="q-9c"><span class="let">c</span><div class="qt"><p>Pourquoi ce calcul <span class="nb">surestime-t-il</span> ce que l’inflation rapporterait ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> BCE, situation financière hebdomadaire de l’Eurosystème (billets, fin d’année) ; Eurostat, nama_10_gdp ; Eurostat, gov_10dd_edpt1 (notification d’avril 2026), intérêts Sifim compris ; PIB : Insee, comptes nationaux (mai 2026).</p>
+<p class="vers-corrige"><a href="#corrige-9">Corrigé de l’exercice 9</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-8"><span class="dir">Exercice 8</span>Le rendement et le coût des titres de la Banque de France</a><a class="suiv" href="#exercice-10"><span class="dir">Exercice 10</span>Une restructuration de dette</a></nav></article>
+<article class="ex" id="ex-10" data-num="10" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 10 · niveau 1, appliquer</p><h2>Une restructuration de dette</h2><p class="ex-meta">Savoir-faire <a href="#sf-4-4">4.4</a> · exemple fictif</p></header>
+<div class="enonce"><p>Un État doit <span class="k-nom" style="color:#1F6F8B">2 500</span> milliards, dont <span class="k-nom" style="color:#1F6F8B">1 800</span> à des investisseurs privés et le reste à des institutions publiques, qui ne participent pas à la restructuration. Son PIB est de <span class="k-nom">2 000</span> milliards. Les investisseurs privés acceptent une décote de <span class="k-nom" style="color:#1F6F8B">25 %</span>.</p></div><ol class="q">
+<li id="q-10a"><span class="let">a</span><div class="qt"><p>Calculez la perte des investisseurs privés et la dette après la restructuration.</p></div></li>
+<li id="q-10b"><span class="let">b</span><div class="qt"><p>Que devient le ratio de dette ?</p></div></li>
+<li id="q-10c"><span class="let">c</span><div class="qt"><p>Citez deux coûts que la restructuration fait supporter à l’État et à son économie.</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exemple fictif.</p>
+<p class="vers-corrige"><a href="#corrige-10">Corrigé de l’exercice 10</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-9"><span class="dir">Exercice 9</span>Le seigneuriage de la zone euro en 2025</a><a class="suiv" href="#exercice-11"><span class="dir">Exercice 11</span>La France en 2020 et en 2022, deux façons de faire bouger le ratio</a></nav></article>
+<article class="ex" id="ex-11" data-num="11" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 11 · niveau 2, enchaîner</p><h2>La France en 2020 et en 2022, deux façons de faire bouger le ratio</h2><p class="ex-meta">Savoir-faire <a href="#sf-2-1">2.1</a>, <a href="#sf-2-2">2.2</a>, <a href="#sf-1-2">1.2</a> · données observées</p></header>
+<div class="enonce"><p>Administrations publiques françaises.</p><div class="tab"><table class="d"><thead><tr><th>France</th><th>2020</th><th>2022</th></tr></thead><tbody><tr><td>Dette fin d’année précédente (% du PIB)</td><td><span class="k-nom" style="color:#1F6F8B">98,2</span></td><td><span class="k-nom" style="color:#1F6F8B">112,8</span></td></tr><tr><td>Solde primaire (% du PIB)</td><td><span class="k-nom" style="color:#1F6F8B">−7,7</span></td><td><span class="k-nom" style="color:#1F6F8B">−2,8</span></td></tr><tr><td>Taux apparent (%)</td><td><span class="k-ptf">1,25</span></td><td><span class="k-ptf">1,80</span></td></tr><tr><td>Croissance du PIB nominal (%)</td><td><span class="k-nom">−4,68</span></td><td><span class="k-nom">5,82</span></td></tr><tr><td>Croissance du PIB en volume (%)</td><td><span class="k-vol">−7,44</span></td><td><span class="k-vol">2,72</span></td></tr><tr><td>Dette fin d’année (% du PIB)</td><td><span class="k-nom" style="color:#1F6F8B">114,9</span></td><td><span class="k-nom" style="color:#1F6F8B">111,4</span></td></tr></tbody></table></div></div><ol class="q">
+<li id="q-11a"><span class="let">a</span><div class="qt"><p>Pour chaque année, calculez l’effet boule de neige et la variation du ratio qu’il donne avec le solde primaire.</p></div></li>
+<li id="q-11b"><span class="let">b</span><div class="qt"><p>Comparez à la variation observée : que valent les ajustements ?</p></div></li>
+<li id="q-11c"><span class="let">c</span><div class="qt"><p>Partagez l’effet boule de neige en un terme de taux, un terme de croissance en volume et un terme de prix.</p></div></li>
+<li id="q-11d"><span class="let">d</span><div class="qt"><p>Qu’<span class="nb">est-ce</span> qui distingue les deux années ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Eurostat, gov_10dd_edpt1 (notification d’avril 2026), intérêts Sifim compris ; PIB : Insee, comptes nationaux (mai 2026).</p>
+<p class="vers-corrige"><a href="#corrige-11">Corrigé de l’exercice 11</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-10"><span class="dir">Exercice 10</span>Une restructuration de dette</a><a class="suiv" href="#exercice-12"><span class="dir">Exercice 12</span>L’effort qui stabiliserait la dette française, selon le taux</a></nav></article>
+<article class="ex" id="ex-12" data-num="12" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 12 · niveau 2, enchaîner</p><h2>L’effort qui stabiliserait la dette française, selon le taux</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-3">1.3</a>, <a href="#sf-2-3">2.3</a> · données et exemple</p></header>
+<div class="enonce"><p>Fin 2025, la dette publique française vaut <span class="k-nom" style="color:#1F6F8B">115,7 %</span> du PIB ; le solde primaire de 2025 est de <span class="k-nom" style="color:#1F6F8B">−2,87 %</span> du PIB, et le PIB de <span class="k-nom">2 991,1</span> milliards d’euros. On suppose une croissance nominale de long terme de <span class="k-nom">3,2 %</span> et une dette entièrement refinancée au taux de marché.</p><p>Trois taux de marché : <span class="k-ptf">2,0 %</span>, <span class="k-ptf">3,5 %</span>, et <span class="k-ptf">4,9 %</span>, le taux à dix ans d’octobre 2026.</p></div><ol class="q">
+<li id="q-12a"><span class="let">a</span><div class="qt"><p>Pour chaque taux, calculez le solde primaire qui stabilise la dette.</p></div></li>
+<li id="q-12b"><span class="let">b</span><div class="qt"><p>Calculez l’effort, en points de PIB puis en milliards d’euros.</p></div></li>
+<li id="q-12c"><span class="let">c</span><div class="qt"><p>Pourquoi l’effort ne <span class="nb">grandit-il</span> pas tout de suite quand les taux de marché montent ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Eurostat, gov_10dd_edpt1 (notification d’avril 2026), intérêts Sifim compris ; PIB : Insee, comptes nationaux (mai 2026). Taux : Eurostat, irt_lt_mcby_m (chapitre 4). Croissance de long terme : hypothèse du cours.</p>
+<p class="vers-corrige"><a href="#corrige-12">Corrigé de l’exercice 12</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-11"><span class="dir">Exercice 11</span>La France en 2020 et en 2022, deux façons de faire bouger le ratio</a><a class="suiv" href="#exercice-13"><span class="dir">Exercice 13</span>Un achat de titres, puis leur effacement</a></nav></article>
+<article class="ex" id="ex-13" data-num="13" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 13 · niveau 2, enchaîner</p><h2>Un achat de titres, puis leur effacement</h2><p class="ex-meta">Savoir-faire <a href="#sf-3-2">3.2</a>, <a href="#sf-3-3">3.3</a>, <a href="#sf-4-1">4.1</a> · exemple fictif</p></header>
+<div class="enonce"><p>Une banque centrale détient <span class="k-nom">150</span> milliards de titres de l’État, qui rapportent <span class="k-ptf">1,5 %</span> par an. Elle les a payés en réserves, rémunérées au taux de dépôt, aujourd’hui de <span class="k-ptf">3 %</span>. Elle verse ses bénéfices à l’État.</p></div><ol class="q">
+<li id="q-13a"><span class="let">a</span><div class="qt"><p>Calculez le résultat annuel de la banque centrale sur ces titres. Que reçoit l’État ?</p></div></li>
+<li id="q-13b"><span class="let">b</span><div class="qt"><p>Les titres sont effacés. Que deviennent la dette de l’État, les fonds propres de la banque centrale et les réserves ?</p></div></li>
+<li id="q-13c"><span class="let">c</span><div class="qt"><p>Avant et après l’effacement, combien l’État et la banque centrale réunis <span class="nb">paient-ils</span> d’intérêts aux autres agents chaque année ?</p></div></li>
+<li id="q-13d"><span class="let">d</span><div class="qt"><p>On propose de ne plus rémunérer les réserves. Qui paierait, et combien par an ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exemple fictif.</p>
+<p class="vers-corrige"><a href="#corrige-13">Corrigé de l’exercice 13</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-12"><span class="dir">Exercice 12</span>L’effort qui stabiliserait la dette française, selon le taux</a><a class="suiv" href="#exercice-14"><span class="dir">Exercice 14</span>L’Eurosystème et la dette française, de 2019 à 2025</a></nav></article>
+<article class="ex" id="ex-14" data-num="14" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 14 · niveau 3, raisonner sur données réelles</p><h2>L’Eurosystème et la dette française, de 2019 à 2025</h2><p class="ex-meta">Savoir-faire <a href="#sf-3-2">3.2</a>, <a href="#sf-3-3">3.3</a> · données observées</p></header>
+<div class="enonce"><div class="tab"><table class="d"><thead><tr><th>France, fin d’année</th><th>2019</th><th>2022</th><th>2025</th></tr></thead><tbody><tr><td>Titres publics français détenus par l’Eurosystème (Md€)</td><td><span class="k-nom" style="color:#1F6F8B">425,2</span></td><td><span class="k-nom" style="color:#1F6F8B">834,6</span></td><td><span class="k-nom" style="color:#1F6F8B">663,1</span></td></tr><tr><td>Dette publique (Md€)</td><td><span class="k-nom" style="color:#1F6F8B">2 387,4</span></td><td><span class="k-nom" style="color:#1F6F8B">2 955,6</span></td><td><span class="k-nom" style="color:#1F6F8B">3 460,5</span></td></tr></tbody></table></div><p>La Banque de France a versé <span class="k-res">36,8 Md€</span> à l’État de 2015 à 2025 (impôt et dividendes). Son revenu monétaire a été de −14,9, −15,3 et −5,2 Md€ en 2023, 2024 et 2025. Le taux de dépôt de la BCE était de −0,50 % fin 2019 ; il a atteint 4,00 % en septembre 2023.</p></div><ol class="q">
+<li id="q-14a"><span class="let">a</span><div class="qt"><p>Calculez la part de la dette publique détenue par l’Eurosystème chaque année.</p></div></li>
+<li id="q-14b"><span class="let">b</span><div class="qt"><p>De 2022 à 2025, l’Eurosystème ne remplace plus les titres qui arrivent à échéance. Qui les a remplacés ?</p></div></li>
+<li id="q-14c"><span class="let">c</span><div class="qt"><p>Expliquez pourquoi la Banque de France a versé des bénéfices à l’État jusqu’en 2022, puis a perdu de l’argent.</p></div></li>
+<li id="q-14d"><span class="let">d</span><div class="qt"><p>Ces pertes <span class="nb">ont-elles</span> coûté à l’État ? Comparez les deux périodes.</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> BCE, programmes d’achats (PSPP et PEPP), titres publics français détenus par l’Eurosystème ; dette : Eurostat et Insee. Banque de France, « Comprendre les comptes 2025 » (mars 2026). BCE, taux directeurs.</p>
+<p class="vers-corrige"><a href="#corrige-14">Corrigé de l’exercice 14</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-13"><span class="dir">Exercice 13</span>Un achat de titres, puis leur effacement</a><a class="suiv" href="#exercice-15"><span class="dir">Exercice 15</span>L’Italie de 2011 à 2013, deux équilibres pour une même dette ?</a></nav></article>
+<article class="ex" id="ex-15" data-num="15" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 15 · niveau 3, raisonner sur données réelles</p><h2>L’Italie de 2011 à 2013, deux équilibres pour une même dette ?</h2><p class="ex-meta">Savoir-faire <a href="#sf-3-4">3.4</a> · données et exemple</p></header>
+<div class="enonce"><div class="tab"><table class="d"><thead><tr><th>Taux à dix ans (%)</th><th>Italie</th><th>Allemagne</th></tr></thead><tbody><tr><td>novembre 2011</td><td><span class="k-ptf">7,06</span></td><td><span class="k-ptf">1,87</span></td></tr><tr><td>juillet 2013</td><td><span class="k-ptf">4,42</span></td><td><span class="k-ptf">1,56</span></td></tr></tbody></table></div><p>Entre les deux dates : le discours de Mario Draghi à Londres (26 juillet 2012) et les opérations monétaires sur titres (6 septembre 2012), jamais utilisées.</p><p>Hypothèses de l’exercice : une dette de <span class="k-nom" style="color:#1F6F8B">125 %</span> du PIB et une croissance nominale de <span class="k-nom">2,5 %</span>, à peu près celles de l’Italie, toute la dette finissant par se refinancer au taux de la date.</p></div><ol class="q">
+<li id="q-15a"><span class="let">a</span><div class="qt"><p>Calculez l’écart de taux avec l’Allemagne aux deux dates, en points de base.</p></div></li>
+<li id="q-15b"><span class="let">b</span><div class="qt"><p>Calculez le solde primaire qui stabiliserait la dette au taux de chaque date.</p></div></li>
+<li id="q-15c"><span class="let">c</span><div class="qt"><p>L’Italie dégage un excédent primaire d’environ 2 % du PIB. Sa dette <span class="nb">est-elle</span> soutenable aux deux dates ?</p></div></li>
+<li id="q-15d"><span class="let">d</span><div class="qt"><p>Pourquoi une annonce sans achat <span class="nb">a-t-elle</span> pu changer la situation ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Eurostat, irt_lt_mcby_m, moyennes mensuelles (chapitre 4) ; BCE, discours du 26 juillet 2012 et communiqué du 6 septembre 2012. Dette et croissance : hypothèses de l’exercice.</p>
+<p class="vers-corrige"><a href="#corrige-15">Corrigé de l’exercice 15</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-14"><span class="dir">Exercice 14</span>L’Eurosystème et la dette française, de 2019 à 2025</a><a class="suiv" href="#exercice-16"><span class="dir">Exercice 16</span>La France de 1938 à 1950, une dette qui a fondu</a></nav></article>
+<article class="ex" id="ex-16" data-num="16" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 16 · niveau 3, raisonner sur données réelles</p><h2>La France de 1938 à 1950, une dette qui a fondu</h2><p class="ex-meta">Savoir-faire <a href="#sf-4-3">4.3</a>, <a href="#sf-1-4">1.4</a> · données observées</p></header>
+<div class="enonce"><p>En 1938, la dette publique française vaut <span class="k-nom" style="color:#1F6F8B">101,6 %</span> du PIB. De 1938 à 1950, la dette en francs est multipliée par <span class="k-nom" style="color:#1F6F8B">9,67</span>, le PIB nominal par <span class="k-nom">24,58</span> et les prix par <span class="k-prix">17,91</span>.</p></div><ol class="q">
+<li id="q-16a"><span class="let">a</span><div class="qt"><p>Calculez le ratio de dette de 1950.</p></div></li>
+<li id="q-16b"><span class="let">b</span><div class="qt"><p>Par combien le PIB en volume <span class="nb">a-t-il</span> été multiplié ?</p></div></li>
+<li id="q-16c"><span class="let">c</span><div class="qt"><p>Si les prix n’avaient pas bougé, avec la même dette en francs et la même production, que vaudrait le ratio de 1950 ? Qu’en conclure ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Jordà, Schularick et Taylor, Macrohistory Database, R6 (CC BY-NC-SA 4.0) ; la dette française manque de 1939 à 1948.</p>
+<p class="vers-corrige"><a href="#corrige-16">Corrigé de l’exercice 16</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-15"><span class="dir">Exercice 15</span>L’Italie de 2011 à 2013, deux équilibres pour une même dette ?</a><a class="suiv" href="#exercice-17"><span class="dir">Exercice 17</span>Démontrer la formule du ratio de dette</a></nav></article>
+<article class="ex" id="ex-17" data-num="17" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 17 · niveau 4, aller plus loin</p><h2>Démontrer la formule du ratio de dette</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-2">1.2</a> · exemple fictif</p></header>
+<div class="enonce"><p>On part de <var>D</var>(t) = (1 + <var>i</var>) <var>D</var>(t − 1) + <var>G</var>(t) − <var>T</var>(t) et de <var>Y</var>(t) = (1 + γ) <var>Y</var>(t − 1), avec <var>d</var> = <var>D</var> / <var>Y</var>, <var>T</var> les recettes et <var>G</var> les dépenses hors intérêts (notations du chapitre 4).</p></div><ol class="q">
+<li id="q-17a"><span class="let">a</span><div class="qt"><p>Montrez que <var>d</var>(t) − <var>d</var>(t − 1) = ((<var>i</var> − γ) / (1 + γ)) <var>d</var>(t − 1) + (<var>G</var>(t) − <var>T</var>(t)) / <var>Y</var>(t).</p></div></li>
+<li id="q-17b"><span class="let">b</span><div class="qt"><p>On écrit souvent <var>d</var>(t) − <var>d</var>(t − 1) ≈ (<var>i</var> − γ) <var>d</var>(t − 1) + (<var>G</var>(t) − <var>T</var>(t)) / <var>Y</var>(t). Quelle erreur <span class="nb">commet-on</span>, en points de PIB, avec une dette de 100 % du PIB, un taux de 3 % et une croissance de 10 % ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exercice théorique.</p>
+<p class="vers-corrige"><a href="#corrige-17">Corrigé de l’exercice 17</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-16"><span class="dir">Exercice 16</span>La France de 1938 à 1950, une dette qui a fondu</a><a class="suiv" href="#exercice-18"><span class="dir">Exercice 18</span>Le point d’arrêt du ratio et la vitesse à laquelle on s’en approche</a></nav></article>
+<article class="ex" id="ex-18" data-num="18" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 18 · niveau 4, aller plus loin</p><h2>Le point d’arrêt du ratio et la vitesse à laquelle on s’en approche</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-3">1.3</a> · exemple fictif</p></header>
+<div class="enonce"><p>Le taux <var>i</var>, la croissance γ et le déficit primaire en part du PIB, (<var>G</var> − <var>T</var>) / <var>Y</var>, restent constants, avec γ &gt; <var>i</var>. On note <var>q</var> = (1 + <var>i</var>) / (1 + γ).</p></div><ol class="q">
+<li id="q-18a"><span class="let">a</span><div class="qt"><p>Montrez que <var>d</var>(t) = <var>q</var> <var>d</var>(t − 1) + (<var>G</var> − <var>T</var>) / <var>Y</var>, puis que le ratio s’arrête à <var>d</var>∞ = ((1 + γ) / (γ − <var>i</var>)) × (<var>G</var> − <var>T</var>) / <var>Y</var>.</p></div></li>
+<li id="q-18b"><span class="let">b</span><div class="qt"><p>Montrez que <var>d</var>(t) − <var>d</var>∞ = <var>q</var><sup>t</sup> (<var>d</var>(0) − <var>d</var>∞). Que se <span class="nb">passe-t-il</span> si <var>i</var> &gt; γ ?</p></div></li>
+<li id="q-18c"><span class="let">c</span><div class="qt"><p>Application : taux de 2 %, croissance de 4 %, déficit primaire de 2 % du PIB. Calculez le point d’arrêt et le nombre d’années pour combler la moitié de l’écart (q^t = 1/2).</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exercice théorique.</p>
+<p class="vers-corrige"><a href="#corrige-18">Corrigé de l’exercice 18</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-17"><span class="dir">Exercice 17</span>Démontrer la formule du ratio de dette</a><a class="suiv" href="#exercice-19"><span class="dir">Exercice 19</span>Pourquoi le taux apparent comble un <span class="nb">m-ième</span> de l’écart chaque année</a></nav></article>
+<article class="ex" id="ex-19" data-num="19" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 19 · niveau 4, aller plus loin</p><h2>Pourquoi le taux apparent comble un m-ième de l’écart chaque année</h2><p class="ex-meta">Savoir-faire <a href="#sf-1-5">1.5</a> · exemple fictif</p></header>
+<div class="enonce"><p>La dette est faite de <var>m</var> titres de même montant, d’échéances 1, 2, …, <var>m</var> ans : chaque année, le titre qui arrive à échéance est remplacé par un titre à <var>m</var> ans, au taux de marché <var>i</var><sub>m</sub>, constant.</p></div><ol class="q">
+<li id="q-19a"><span class="let">a</span><div class="qt"><p>Montrez que le taux apparent vérifie <var>i</var>(t) = <var>i</var>(t − 1) + (<var>i</var><sub>m</sub> − <var>i</var>(t − 1)) / <var>m</var> la première année, si tous les anciens titres avaient le même taux.</p></div></li>
+<li id="q-19b"><span class="let">b</span><div class="qt"><p>Avec la règle <var>i</var>(t) = <var>i</var>(t − 1) + (<var>i</var><sub>m</sub> − <var>i</var>(t − 1)) / <var>m</var>, montrez que l’écart au taux de marché est multiplié par (1 − 1 / <var>m</var>) chaque année. Combien d’années pour en combler la moitié, avec <var>m</var> = 8 ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exercice théorique.</p>
+<p class="vers-corrige"><a href="#corrige-19">Corrigé de l’exercice 19</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-18"><span class="dir">Exercice 18</span>Le point d’arrêt du ratio et la vitesse à laquelle on s’en approche</a><a class="suiv" href="#exercice-20"><span class="dir">Exercice 20</span>Jusqu’où l’inflation <span class="nb">rapporte-t-elle</span> sur les billets ?</a></nav></article>
+<article class="ex" id="ex-20" data-num="20" hidden>
+<header class="ex-tete"><p class="ex-sur">Exercice 20 · niveau 4, aller plus loin</p><h2>Jusqu’où l’inflation <span class="nb">rapporte-t-elle</span> sur les billets ?</h2><p class="ex-meta">Savoir-faire <a href="#sf-4-2">4.2</a>, <a href="#sf-4-3">4.3</a> · exemple fictif</p></header>
+<div class="enonce"><p>La demande de billets, en % du PIB, baisse avec l’inflation : <var>b</var>(π) = <var>b</var><sub>0</sub> e<sup>− <var>a</var> π</sup>. Le seigneuriage vaut π <var>b</var>(π).</p></div><ol class="q">
+<li id="q-20a"><span class="let">a</span><div class="qt"><p>Montrez que le seigneuriage est maximal pour π = 1 / <var>a</var>, et calculez ce maximum.</p></div></li>
+<li id="q-20b"><span class="let">b</span><div class="qt"><p>Application : <var>b</var><sub>0</sub> = 10 % du PIB et <var>a</var> = 2. Quelle inflation maximise le seigneuriage, et que <span class="nb">rapporte-t-il</span> ? <span class="nb">Peut-il</span> financer un déficit de 5 % du PIB ?</p></div></li>
+</ol>
+<p class="src"><span class="etq">Source</span> Exercice théorique.</p>
+<p class="vers-corrige"><a href="#corrige-20">Corrigé de l’exercice 20</a></p>
+<nav class="ex-pied" aria-label="Exercice précédent et suivant"><a class="prec" href="#exercice-19"><span class="dir">Exercice 19</span>Pourquoi le taux apparent comble un <span class="nb">m-ième</span> de l’écart chaque année</a><span></span></nav></article></div></div></section><section class="panneau" role="tabpanel" id="p-probleme" aria-labelledby="t-probleme" hidden><div class="grille g-pb"><aside class="cote"><p class="cote-titre">Sujet</p><nav class="cote-nav" aria-label="Parties du problème"><a href="#pb-documents"><span class="n"></span><span class="t">Documents</span></a><a href="#pb-partie-1"><span class="n">1</span><span class="t">Le poids de la dette</span></a><a href="#pb-partie-2"><span class="n">2</span><span class="t">Taux et croissance</span></a><a href="#pb-partie-3"><span class="n">3</span><span class="t">L’effort</span></a><a href="#pb-partie-4"><span class="n">4</span><span class="t">La Réserve fédérale</span></a><a href="#pb-partie-5"><span class="n">5</span><span class="t">Annuler ?</span></a></nav><p class="cote-compte">1 h 30 · 20 points</p></aside><div class="contenu"><header class="ex-tete" id="pb-tete"><p class="ex-sur">Problème · 1 h 30 · noté sur 20 points</p><h2>Les États-Unis <span class="nb">peuvent-ils</span> stabiliser leur dette ?</h2></header>
+<div class="enonce"><p>Calculatrice autorisée. Les résultats sont donnés avec leur unité et arrondis comme dans les documents. Les réponses rédigées sont courtes et s’appuient sur vos calculs.</p><p>Depuis 2019, la dette fédérale américaine détenue par le public a presque doublé. La Réserve fédérale en a acheté une grande partie en 2020 et 2021, avant de la laisser décroître ; depuis 2022, elle ne verse plus de bénéfices au Trésor. On cherche à savoir si la dette américaine peut être stabilisée, et ce que la banque centrale y change.</p><p>Aucune formule n’est donnée : <span class="nb">retrouvez-les</span> à partir des documents.</p></div>
+<section class="bloc pb-docs" id="pb-documents">
+<div class="pb-doc"><h3>Document 1 · Dette fédérale détenue par le public et PIB, États-Unis</h3><div class="tab"><table class="d"><thead><tr><th>Milliards de dollars</th><th>2019</th><th>2021</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody><tr><td>Dette détenue par le public, fin d’année</td><td><span class="k-nom" style="color:#1F6F8B">17 170</span></td><td><span class="k-nom" style="color:#1F6F8B">23 144</span></td><td><span class="k-nom" style="color:#1F6F8B">26 939</span></td><td><span class="k-nom" style="color:#1F6F8B">28 837</span></td><td><span class="k-nom" style="color:#1F6F8B">30 847</span></td></tr><tr><td>PIB de l’année, en valeur</td><td><span class="k-nom">21 540</span></td><td><span class="k-nom">23 746</span></td><td><span class="k-nom">27 826</span></td><td><span class="k-nom">29 381</span></td><td><span class="k-nom">30 861</span></td></tr></tbody></table></div><p>La dette détenue par le public comprend les titres détenus par la Réserve fédérale ; elle exclut ceux des fonds fédéraux.</p><p class="src"><span class="etq">Source</span> Trésor américain, Fiscal Data, « Debt to the Penny » (dernier jour publié de décembre) ; BEA, tableau 1.1.5.</p></div>
+<div class="pb-doc"><h3>Document 2 · Taux d’intérêt moyen de la dette négociable et croissance du PIB nominal</h3><div class="tab"><table class="d"><thead><tr><th>États-Unis</th><th>2019</th><th>2021</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody><tr><td>Taux moyen de la dette négociable, décembre (%)</td><td><span class="k-ptf">2,36</span></td><td><span class="k-ptf">1,43</span></td><td><span class="k-ptf">3,17</span></td><td><span class="k-ptf">3,34</span></td><td><span class="k-ptf">3,36</span></td></tr><tr><td>Croissance du PIB nominal (%)</td><td><span class="k-nom">4,3</span></td><td><span class="k-nom">11,1</span></td><td><span class="k-nom">6,8</span></td><td><span class="k-nom">5,6</span></td><td><span class="k-nom">5,0</span></td></tr></tbody></table></div><p class="src"><span class="etq">Source</span> Trésor américain, Fiscal Data, « Average Interest Rates on U.S. Treasury Securities » (Total Marketable) ; BEA.</p></div>
+<div class="pb-doc"><h3>Document 3 · Budget fédéral, années civiles</h3><div class="tab"><table class="d"><thead><tr><th>Milliards de dollars</th><th>2024</th><th>2025</th></tr></thead><tbody><tr><td>Recettes</td><td><span class="k-nom" style="color:#1F6F8B">4 894</span></td><td><span class="k-nom" style="color:#1F6F8B">5 376</span></td></tr><tr><td>Dépenses, intérêts compris</td><td><span class="k-nom" style="color:#1F6F8B">6 923</span></td><td><span class="k-nom" style="color:#1F6F8B">7 044</span></td></tr><tr><td>dont charge nette d’intérêts</td><td><span class="k-moins">908</span></td><td><span class="k-moins">999</span></td></tr></tbody></table></div><p class="src"><span class="etq">Source</span> Trésor américain, Monthly Treasury Statement, tableau 9, sommes des mois de l’année civile.</p></div>
+<div class="pb-doc"><h3>Document 4 · La Réserve fédérale, fin d’année</h3><div class="tab"><table class="d"><thead><tr><th>Milliards de dollars</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr></thead><tbody><tr><td>Titres du Trésor détenus</td><td><span class="k-nom">5 652</span></td><td><span class="k-nom">5 501</span></td><td><span class="k-nom">4 791</span></td><td><span class="k-nom">4 309</span></td><td><span class="k-nom">4 228</span></td></tr><tr><td>Réserves des banques (dépôts à la Réserve fédérale)</td><td><span class="k-nom">4 040</span></td><td><span class="k-nom">2 980</span></td><td><span class="k-nom">3 434</span></td><td><span class="k-nom">3 219</span></td><td><span class="k-nom">2 853</span></td></tr><tr><td>Versements dus au Trésor (négatifs : « actif différé »)</td><td><span class="k-res">2</span></td><td><span class="k-res">−18</span></td><td><span class="k-res">−132</span></td><td><span class="k-res">−215</span></td><td><span class="k-res">−243</span></td></tr></tbody></table></div><p>Depuis 2022, la Réserve fédérale verse aux banques, sur leurs réserves, un taux supérieur à ce que lui rapportent ses titres. Ses pertes s’accumulent en « actif différé » : ses bénéfices futurs les combleront avant tout versement au Trésor.</p><p class="src"><span class="etq">Source</span> Réserve fédérale, publication H.4.1 (dernier mercredi de décembre).</p></div>
+</section>
+<section class="bloc pb-partie" id="pb-partie-1"><h3><span class="num">1</span>Le poids de la dette<span class="pts">2 points</span></h3><ol class="q pb-q">
+<li id="pb-q1"><span class="let">1</span><div class="qt"><p>Avec le document 1, calculez le ratio de dette en 2019, 2021 et 2025. De combien <span class="nb">a-t-il</span> augmenté de 2019 à 2025 ? <span class="pts">(1 point)</span></p></div></li>
+<li id="pb-q2"><span class="let">2</span><div class="qt"><p>Avec le document 3, calculez le solde primaire de 2025, en milliards de dollars et en % du PIB. <span class="pts">(1 point)</span></p></div></li>
+</ol></section>
+<section class="bloc pb-partie" id="pb-partie-2"><h3><span class="num">2</span>Taux et croissance<span class="pts">4 points</span></h3><ol class="q pb-q">
+<li id="pb-q3"><span class="let">3</span><div class="qt"><p>Calculez le taux apparent de 2025 (intérêts de l’année / dette de fin d’année précédente). <span class="nb">Comparez-le</span> au taux moyen de la dette négociable du document 2. <span class="pts">(1 point)</span></p></div></li>
+<li id="pb-q4"><span class="let">4</span><div class="qt"><p>Calculez l’effet boule de neige de 2025, puis la variation du ratio qu’il donne avec le solde primaire. Comparez à la variation observée de 2024 à 2025 et commentez l’écart. <span class="pts">(2 points)</span></p></div></li>
+<li id="pb-q5"><span class="let">5</span><div class="qt"><p>Quel solde primaire aurait stabilisé le ratio en 2025 ? <span class="pts">(1 point)</span></p></div></li>
+</ol></section>
+<section class="bloc pb-partie" id="pb-partie-3"><h3><span class="num">3</span>L’effort<span class="pts">3 points</span></h3><ol class="q pb-q">
+<li id="pb-q6"><span class="let">6</span><div class="qt"><p>Quel effort aurait stabilisé la dette en 2025, en points de PIB et en milliards de dollars ? <span class="pts">(1 point)</span></p></div></li>
+<li id="pb-q7"><span class="let">7</span><div class="qt"><p>Le taux moyen de la dette a presque doublé depuis 2021. Une fois toute la dette refinancée, de combien un point de taux en plus <span class="nb">relève-t-il</span> le solde stabilisant ? Que devient l’effort si le taux rejoint la croissance ? <span class="pts">(2 points)</span></p></div></li>
+</ol></section>
+<section class="bloc pb-partie" id="pb-partie-4"><h3><span class="num">4</span>La Réserve fédérale<span class="pts">6 points</span></h3><ol class="q pb-q">
+<li id="pb-q8"><span class="let">8</span><div class="qt"><p>Quelle part de la dette détenue par le public la Réserve fédérale <span class="nb">détient-elle</span> fin 2021 et fin 2025 ? <span class="pts">(1 point)</span></p></div></li>
+<li id="pb-q9"><span class="let">9</span><div class="qt"><p>Calculez la dette détenue par d’autres que la Réserve fédérale en 2021 et en 2025. Pourquoi <span class="nb">augmente-t-elle</span> plus vite que la dette totale ? <span class="pts">(1 point)</span></p></div></li>
+<li id="pb-q10"><span class="let">10</span><div class="qt"><p>Réunissez le Trésor et la Réserve fédérale : que <span class="nb">doivent-ils</span> ensemble aux autres agents en 2021 et en 2025 ? Quelle part est due au jour le jour ? Qu’a changé l’assouplissement quantitatif ? <span class="pts">(2 points)</span></p></div></li>
+<li id="pb-q11"><span class="let">11</span><div class="qt"><p>Expliquez avec le document 4 pourquoi les versements dus au Trésor deviennent négatifs en 2022. Que représente l’actif différé de fin 2025, en % du PIB, et qui le supporte ? <span class="pts">(2 points)</span></p></div></li>
+</ol></section>
+<section class="bloc pb-partie" id="pb-partie-5"><h3><span class="num">5</span>Annuler ?<span class="pts">5 points</span></h3><ol class="q pb-q">
+<li id="pb-q12"><span class="let">12</span><div class="qt"><p>Si la Réserve fédérale effaçait les titres du Trésor qu’elle détient fin 2025, de combien baisserait le ratio du document 1 ? Et ce que doivent ensemble le Trésor et la Réserve fédérale aux autres agents ? <span class="pts">(1 point)</span></p></div></li>
+<li id="pb-q13"><span class="let">13</span><div class="qt"><p>On imagine une inflation surprise de 3 points de plus en 2026, sans effet sur le taux apparent cette année-là. De combien baisserait le ratio de dette ? Pourquoi l’effet ne <span class="nb">durerait-il</span> pas ? <span class="pts">(2 points)</span></p></div></li>
+<li id="pb-q14"><span class="let">14</span><div class="qt"><p>En une quinzaine de lignes, répondez à la question : les États-Unis <span class="nb">peuvent-ils</span> stabiliser leur dette ? <span class="nb">Appuyez-vous</span> sur vos calculs. <span class="pts">(2 points)</span></p></div></li>
+</ol></section>
+<p class="vers-corrige"><a href="#corrige-probleme">Corrigé du problème</a></p></div></div></section><section class="panneau" role="tabpanel" id="p-corrige" aria-labelledby="t-corrige" hidden><div class="grille g-ex g-co"><aside class="cote"><p class="cote-titre">Niveau 1 · Appliquer une formule</p><nav class="cote-nav" aria-label="Exercices du niveau 1"><a href="#corrige-1" data-ex="1"><span class="n">1</span><span class="t">La dette publique française de 2023 à 2024</span></a><a href="#corrige-2" data-ex="2"><span class="n">2</span><span class="t">Le poids de la dette d’un État en déficit</span></a><a href="#corrige-3" data-ex="3"><span class="n">3</span><span class="t">Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</span></a><a href="#corrige-4" data-ex="4"><span class="n">4</span><span class="t">Les intérêts de 2019 et de 2024 en termes réels</span></a><a href="#corrige-5" data-ex="5"><span class="n">5</span><span class="t">Le taux apparent d’une dette qui se refinance</span></a><a href="#corrige-6" data-ex="6"><span class="n">6</span><span class="t">Taux longs, indications sur les taux et achats de titres</span></a><a href="#corrige-7" data-ex="7"><span class="n">7</span><span class="t">Une banque centrale achète des titres publics</span></a><a href="#corrige-8" data-ex="8"><span class="n">8</span><span class="t">Le rendement et le coût des titres de la Banque de France</span></a><a href="#corrige-9" data-ex="9"><span class="n">9</span><span class="t">Le seigneuriage de la zone euro en 2025</span></a><a href="#corrige-10" data-ex="10"><span class="n">10</span><span class="t">Une restructuration de dette</span></a></nav><p class="cote-titre">Niveau 2 · Enchaîner deux raisonnements</p><nav class="cote-nav" aria-label="Exercices du niveau 2"><a href="#corrige-11" data-ex="11"><span class="n">11</span><span class="t">La France en 2020 et en 2022, deux façons de faire bouger le ratio</span></a><a href="#corrige-12" data-ex="12"><span class="n">12</span><span class="t">L’effort qui stabiliserait la dette française, selon le taux</span></a><a href="#corrige-13" data-ex="13"><span class="n">13</span><span class="t">Un achat de titres, puis leur effacement</span></a></nav><p class="cote-titre">Niveau 3 · Raisonner sur des données réelles</p><nav class="cote-nav" aria-label="Exercices du niveau 3"><a href="#corrige-14" data-ex="14"><span class="n">14</span><span class="t">L’Eurosystème et la dette française, de 2019 à 2025</span></a><a href="#corrige-15" data-ex="15"><span class="n">15</span><span class="t">L’Italie de 2011 à 2013, deux équilibres pour une même dette ?</span></a><a href="#corrige-16" data-ex="16"><span class="n">16</span><span class="t">La France de 1938 à 1950, une dette qui a fondu</span></a></nav><p class="cote-titre">Niveau 4 · Aller plus loin</p><nav class="cote-nav" aria-label="Exercices du niveau 4"><a href="#corrige-17" data-ex="17"><span class="n">17</span><span class="t">Démontrer la formule du ratio de dette</span></a><a href="#corrige-18" data-ex="18"><span class="n">18</span><span class="t">Le point d’arrêt du ratio et la vitesse à laquelle on s’en approche</span></a><a href="#corrige-19" data-ex="19"><span class="n">19</span><span class="t">Pourquoi le taux apparent comble un <span class="nb">m-ième</span> de l’écart chaque année</span></a><a href="#corrige-20" data-ex="20"><span class="n">20</span><span class="t">Jusqu’où l’inflation <span class="nb">rapporte-t-elle</span> sur les billets ?</span></a></nav><p class="cote-titre">Problème</p><nav class="cote-nav" aria-label="Corrigé du problème"><a href="#corrige-probleme" data-ex="probleme"><span class="n">P</span><span class="t">Les <span class="nb">États-Unis</span> <span class="nb">peuvent-ils</span> stabiliser leur dette ?</span></a></nav></aside><div class="contenu"><label class="ex-choix"><span class="etq">Corrigé</span><select aria-label="Choisir un exercice" data-prefixe="corrige"><optgroup label="Niveau 1 · Appliquer une formule"><option value="1">1. La dette publique française de 2023 à 2024</option><option value="2">2. Le poids de la dette d&#x27;un État en déficit</option><option value="3">3. Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</option><option value="4">4. Les intérêts de 2019 et de 2024 en termes réels</option><option value="5">5. Le taux apparent d&#x27;une dette qui se refinance</option><option value="6">6. Taux longs, indications sur les taux et achats de titres</option><option value="7">7. Une banque centrale achète des titres publics</option><option value="8">8. Le rendement et le coût des titres de la Banque de France</option><option value="9">9. Le seigneuriage de la zone euro en 2025</option><option value="10">10. Une restructuration de dette</option></optgroup><optgroup label="Niveau 2 · Enchaîner deux raisonnements"><option value="11">11. La France en 2020 et en 2022, deux façons de faire bouger le ratio</option><option value="12">12. L&#x27;effort qui stabiliserait la dette française, selon le taux</option><option value="13">13. Un achat de titres, puis leur effacement</option></optgroup><optgroup label="Niveau 3 · Raisonner sur des données réelles"><option value="14">14. L&#x27;Eurosystème et la dette française, de 2019 à 2025</option><option value="15">15. L&#x27;Italie de 2011 à 2013, deux équilibres pour une même dette ?</option><option value="16">16. La France de 1938 à 1950, une dette qui a fondu</option></optgroup><optgroup label="Niveau 4 · Aller plus loin"><option value="17">17. Démontrer la formule du ratio de dette</option><option value="18">18. Le point d&#x27;arrêt du ratio et la vitesse à laquelle on s&#x27;en approche</option><option value="19">19. Pourquoi le taux apparent comble un m-ième de l&#x27;écart chaque année</option><option value="20">20. Jusqu&#x27;où l&#x27;inflation <span class="nb">rapporte-t-elle</span> sur les billets ?</option></optgroup><optgroup label="Problème"><option value="probleme">Les États-Unis <span class="nb">peuvent-ils</span> stabiliser leur dette ?</option></optgroup></select></label>
+<article class="ex co" id="co-1" data-num="1" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 1 · niveau 1, appliquer</p><h2>La dette publique française de 2023 à 2024</h2><p class="vers-enonce"><a href="#exercice-1">Énoncé de l’exercice 1</a></p></header><ol class="q">
+<li id="c-1a"><span class="let">a</span><div class="qt corr-t"><p class="calc">Solde primaire = solde public + intérêts = −169,1 + 60,1 = <span class="k-res">−109,0 Md€</span>, un déficit primaire de 109,0 Md€.</p></div></li>
+<li id="c-1b"><span class="let">b</span><div class="qt corr-t"><p class="calc">3 103,2 + 60,1 + 109,0 = <span class="k-res">3 272,3 Md€</span> ; ajustements : 3 306,1 − 3 272,3 = <span class="k-res">33,8 Md€</span>.</p><p>Les ajustements (achats d’actifs financiers, trésorerie, écarts de comptabilisation) font monter la dette au-delà du déficit.</p></div></li>
+<li id="c-1c"><span class="let">c</span><div class="qt corr-t"><p class="calc">Hausse : 3 306,1 − 3 103,2 = 202,9 Md€ ; intérêts : 60,1 / 202,9 ≈ <span class="k-res">30 %</span>.</p><p>Environ trois dixièmes de la hausse viennent des intérêts : le reste, du déficit primaire et des ajustements.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Hausse de la dette = intérêts + déficit primaire + ajustements ; le déficit public comprend déjà les intérêts.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Ajouter les intérêts au solde public, ce qui les compte deux fois.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><span></span><a class="suiv" href="#corrige-2"><span class="dir">Corrigé 2</span>Le poids de la dette d’un État en déficit</a></nav></article>
+<article class="ex co" id="co-2" data-num="2" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 2 · niveau 1, appliquer</p><h2>Le poids de la dette d’un État en déficit</h2><p class="vers-enonce"><a href="#exercice-2">Énoncé de l’exercice 2</a></p></header><ol class="q">
+<li id="c-2a"><span class="let">a</span><div class="qt corr-t"><p class="calc">Effet boule de neige : (<span class="k-ptf">3</span> − <span class="k-nom">5</span>) / <span class="k-nom">1,05</span> × <span class="k-nom" style="color:#1F6F8B">0,90</span> = <span class="k-res">−1,71</span> point ; variation : −1,71 + 2 = <span class="k-res">+0,29 point</span>.</p><p>Le ratio monte encore un peu : la croissance compense presque le déficit primaire.</p></div></li>
+<li id="c-2b"><span class="let">b</span><div class="qt corr-t"><p class="calc">(<span class="k-ptf">3</span> − <span class="k-nom">7</span>) / <span class="k-nom">1,07</span> × <span class="k-nom" style="color:#1F6F8B">0,90</span> = −3,36 ; variation : −3,36 + 2 = <span class="k-res">−1,36 point</span>.</p></div></li>
+<li id="c-2c"><span class="let">c</span><div class="qt corr-t"><p>Le PIB grossit plus vite que la dette : quand la croissance dépasse assez le taux, l’effet boule de neige, négatif, l’emporte sur le déficit primaire.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Variation du ratio = (i − γ) / (1 + γ) × ratio de l’année précédente − solde primaire.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Oublier de diviser par 1 + γ, ou ajouter le solde primaire au lieu de le retrancher (un déficit primaire alourdit la dette).</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-1"><span class="dir">Corrigé 1</span>La dette publique française de 2023 à 2024</a><a class="suiv" href="#corrige-3"><span class="dir">Corrigé 3</span>Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</a></nav></article>
+<article class="ex co" id="co-3" data-num="3" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 3 · niveau 1, appliquer</p><h2>Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</h2><p class="vers-enonce"><a href="#exercice-3">Énoncé de l’exercice 3</a></p></header><ol class="q">
+<li id="c-3a"><span class="let">a</span><div class="qt corr-t"><p class="calc">Belgique : (<span class="k-ptf">2,22</span> − <span class="k-nom">3,57</span>) / <span class="k-nom">1,0357</span> × <span class="k-nom" style="color:#1F6F8B">1,039</span> = <span class="k-res">−1,35 %</span> ; Allemagne : (<span class="k-ptf">1,84</span> − <span class="k-nom">3,26</span>) / <span class="k-nom">1,0326</span> × <span class="k-nom" style="color:#1F6F8B">0,622</span> = <span class="k-res">−0,86 %</span> ; Espagne : (<span class="k-ptf">2,49</span> − <span class="k-nom">5,82</span>) / <span class="k-nom">1,0582</span> × <span class="k-nom" style="color:#1F6F8B">1,016</span> = <span class="k-res">−3,20 %</span>.</p></div></li>
+<li id="c-3b"><span class="let">b</span><div class="qt corr-t"><p>Belgique : −2,95 − (−1,35) = −1,60 point, le ratio monte ; Allemagne : −1,56 − (−0,86) = −0,70 point, le ratio monte ; Espagne : 0,00 − (−3,20) = +3,20 points, le ratio baisse.</p></div></li>
+<li id="c-3c"><span class="let">c</span><div class="qt corr-t"><p>Sa croissance nominale (5,82 %) dépasse beaucoup plus son taux apparent : l’effet boule de neige retire 3,20 points de dette par an, contre 1,35 en Belgique.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Solde stabilisant = (i − γ) / (1 + γ) × d ; le ratio monte quand le solde primaire est inférieur au solde stabilisant.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Comparer le solde stabilisant au solde public total, intérêts compris.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-2"><span class="dir">Corrigé 2</span>Le poids de la dette d’un État en déficit</a><a class="suiv" href="#corrige-4"><span class="dir">Corrigé 4</span>Les intérêts de 2019 et de 2024 en termes réels</a></nav></article>
+<article class="ex co" id="co-4" data-num="4" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 4 · niveau 1, appliquer</p><h2>Les intérêts de 2019 et de 2024 en termes réels</h2><p class="vers-enonce"><a href="#exercice-4">Énoncé de l’exercice 4</a></p></header><ol class="q">
+<li id="c-4a"><span class="let">a</span><div class="qt corr-t"><p class="calc">2019 : 0,011 × 2 320,7 = <span class="k-res">25,5 Md€</span> ; 2024 : 0,020 × 3 103,2 = <span class="k-res">62,1 Md€</span>.</p></div></li>
+<li id="c-4b"><span class="let">b</span><div class="qt corr-t"><p class="calc">2019 : 36,9 − 25,5 = <span class="k-res">+11,4 Md€</span> ; 2024 : 60,1 − 62,1 = <span class="k-res">−2,0 Md€</span>.</p></div></li>
+<li id="c-4c"><span class="let">c</span><div class="qt corr-t"><p>Non : il passe de +11,4 à −2,0 Md€. Avec 2,0 % d’inflation sur une dette plus lourde, l’inflation retire aux prêteurs un peu plus que les intérêts ne leur rapportent.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Coût réel des intérêts ≈ intérêts − inflation × dette de l’année précédente.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Appliquer l’inflation à la dette de fin d’année au lieu de celle de l’année précédente.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-3"><span class="dir">Corrigé 3</span>Le solde qui stabilise la dette en Belgique, en Allemagne et en Espagne</a><a class="suiv" href="#corrige-5"><span class="dir">Corrigé 5</span>Le taux apparent d’une dette qui se refinance</a></nav></article>
+<article class="ex co" id="co-5" data-num="5" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 5 · niveau 1, appliquer</p><h2>Le taux apparent d’une dette qui se refinance</h2><p class="vers-enonce"><a href="#exercice-5">Énoncé de l’exercice 5</a></p></header><ol class="q">
+<li id="c-5a"><span class="let">a</span><div class="qt corr-t"><p class="calc">Environ 1 / 6 par an. Après un an : <span class="k-ptf">1,5</span> + (<span class="k-ptf">4</span> − <span class="k-ptf">1,5</span>) / 6 = <span class="k-res">1,92 %</span> ; après deux ans : 1,92 + (4 − 1,92) / 6 = <span class="k-res">2,27 %</span>.</p></div></li>
+<li id="c-5b"><span class="let">b</span><div class="qt corr-t"><p class="calc">0,015 × 1 500 = 22,5 puis 0,0192 × 1 500 = 28,8 : <span class="k-res">+6,3 milliards</span>.</p></div></li>
+<li id="c-5c"><span class="let">c</span><div class="qt corr-t"><p>Seule la part arrivée à échéance se refinance au nouveau taux : plus la dette est longue, plus cette part est petite, dans un sens comme dans l’autre.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> i(t) ≈ i(t − 1) + (taux de marché − i(t − 1)) / m : chaque année, un m-ième de l’écart se comble.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Appliquer tout de suite le taux de marché à toute la dette.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-4"><span class="dir">Corrigé 4</span>Les intérêts de 2019 et de 2024 en termes réels</a><a class="suiv" href="#corrige-6"><span class="dir">Corrigé 6</span>Taux longs, indications sur les taux et achats de titres</a></nav></article>
+<article class="ex co" id="co-6" data-num="6" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 6 · niveau 1, appliquer</p><h2>Taux longs, indications sur les taux et achats de titres</h2><p class="vers-enonce"><a href="#exercice-6">Énoncé de l’exercice 6</a></p></header><ol class="q">
+<li id="c-6a"><span class="let">a</span><div class="qt corr-t"><p class="calc">(2,5 + 2,0 + 1,5 + 1,5 + 2,0) / 5 + 0,4 = 1,9 + 0,4 = <span class="k-res">2,3 %</span>.</p></div></li>
+<li id="c-6b"><span class="let">b</span><div class="qt corr-t"><p class="calc">(1,0 + 1,0 + 1,5 + 1,5 + 2,0) / 5 + 0,4 = 1,4 + 0,4 = <span class="k-res">1,8 %</span>.</p></div></li>
+<li id="c-6c"><span class="let">c</span><div class="qt corr-t"><p class="calc">1,4 + 0,1 = <span class="k-res">1,5 %</span>.</p><p>Il emprunte plus près de la moyenne des taux courts : les titres qu’il émet coûtent moins, et son taux apparent baisse à mesure qu’il refinance sa dette.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Taux long ≈ moyenne des taux courts attendus + prime de terme.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Oublier la prime de terme, ou faire la moyenne des seuls taux annoncés par la banque centrale.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-5"><span class="dir">Corrigé 5</span>Le taux apparent d’une dette qui se refinance</a><a class="suiv" href="#corrige-7"><span class="dir">Corrigé 7</span>Une banque centrale achète des titres publics</a></nav></article>
+<article class="ex co" id="co-7" data-num="7" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 7 · niveau 1, appliquer</p><h2>Une banque centrale achète des titres publics</h2><p class="vers-enonce"><a href="#exercice-7">Énoncé de l’exercice 7</a></p></header><ol class="q">
+<li id="c-7a"><span class="let">a</span><div class="qt corr-t"><p>Avant : l’État doit 80 à Delta ; Delta a 80 de titres à l’actif et 80 de dépôts au passif ; la banque centrale n’a rien. Après : l’État doit 80 à la banque centrale ; Delta a 80 de réserves à l’actif et toujours 80 de dépôts ; la banque centrale a 80 de titres à l’actif et 80 de réserves dues à Delta au passif.</p></div></li>
+<li id="c-7b"><span class="let">b</span><div class="qt corr-t"><p>Dette de l’État : <span class="k-res">80, inchangée</span> ; détenue par la banque centrale : de 0 à <span class="k-res">80</span> ; réserves : de 0 à <span class="k-res">80</span>.</p></div></li>
+<li id="c-7c"><span class="let">c</span><div class="qt corr-t"><p>Avant : 80 de titres dus à Delta ; après : 80 de réserves. <span class="k-res">Le montant ne change pas</span> : un titre à long terme et à taux fixe est devenu une dette à vue, rémunérée au taux de dépôt.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Un achat de titres change le détenteur de la dette, pas son montant ; réunis, l’État et la banque centrale doivent toujours autant.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Retrancher les titres achetés de la dette de l’État.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-6"><span class="dir">Corrigé 6</span>Taux longs, indications sur les taux et achats de titres</a><a class="suiv" href="#corrige-8"><span class="dir">Corrigé 8</span>Le rendement et le coût des titres de la Banque de France</a></nav></article>
+<article class="ex co" id="co-8" data-num="8" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 8 · niveau 1, appliquer</p><h2>Le rendement et le coût des titres de la Banque de France</h2><p class="vers-enonce"><a href="#exercice-8">Énoncé de l’exercice 8</a></p></header><ol class="q">
+<li id="c-8a"><span class="let">a</span><div class="qt corr-t"><p class="calc">(<span class="k-ptf">0,0068</span> − <span class="k-ptf">0,0226</span>) × <span class="k-nom">600</span> = <span class="k-res">−9,5 Md€</span>.</p></div></li>
+<li id="c-8b"><span class="let">b</span><div class="qt corr-t"><p>Une partie des titres est financée par des billets, qui ne rapportent rien à leurs détenteurs et ne coûtent rien à la banque centrale ; les revenus sont aussi mis en commun entre les banques centrales de l’Eurosystème.</p></div></li>
+<li id="c-8c"><span class="let">c</span><div class="qt corr-t"><p>Sous <span class="k-res">0,68 %</span>, le taux des titres. En attendant, la perte réduit les fonds propres de la Banque de France, et l’État, son actionnaire, ne reçoit plus de dividendes.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Résultat ≈ (taux des titres − taux des réserves) × titres ; une perte se paie en bénéfices non versés à l’État.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Prendre le taux de marché d’aujourd’hui comme rendement des titres : ils rapportent le taux de leur achat.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-7"><span class="dir">Corrigé 7</span>Une banque centrale achète des titres publics</a><a class="suiv" href="#corrige-9"><span class="dir">Corrigé 9</span>Le seigneuriage de la zone euro en 2025</a></nav></article>
+<article class="ex co" id="co-9" data-num="9" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 9 · niveau 1, appliquer</p><h2>Le seigneuriage de la zone euro en 2025</h2><p class="vers-enonce"><a href="#exercice-9">Énoncé de l’exercice 9</a></p></header><ol class="q">
+<li id="c-9a"><span class="let">a</span><div class="qt corr-t"><p class="calc">(1 620 − 1 588) / 15 853 = <span class="k-res">0,20 %</span> du PIB ; billets : 1 620 / 15 853 = <span class="k-res">10,2 %</span> du PIB.</p></div></li>
+<li id="c-9b"><span class="let">b</span><div class="qt corr-t"><p class="calc">π × 0,102 = 0,051, donc π ≈ <span class="k-res">50 %</span> par an.</p></div></li>
+<li id="c-9c"><span class="let">c</span><div class="qt corr-t"><p>Avec une telle inflation, chacun garde le moins de billets possible : leur part du PIB fond, et la taxe rapporte de moins en moins (hyperinflations, chapitre 5).</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Seigneuriage ≈ hausse des billets / PIB ≈ π × billets / PIB : quelques dixièmes de point de PIB.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Compter les réserves avec les billets : elles sont rémunérées.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-8"><span class="dir">Corrigé 8</span>Le rendement et le coût des titres de la Banque de France</a><a class="suiv" href="#corrige-10"><span class="dir">Corrigé 10</span>Une restructuration de dette</a></nav></article>
+<article class="ex co" id="co-10" data-num="10" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 10 · niveau 1, appliquer</p><h2>Une restructuration de dette</h2><p class="vers-enonce"><a href="#exercice-10">Énoncé de l’exercice 10</a></p></header><ol class="q">
+<li id="c-10a"><span class="let">a</span><div class="qt corr-t"><p class="calc">Perte : <span class="k-nom" style="color:#1F6F8B">0,25</span> × <span class="k-nom" style="color:#1F6F8B">1 800</span> = <span class="k-res">450 milliards</span> ; dette : 2 500 − 450 = <span class="k-res">2 050 milliards</span>.</p></div></li>
+<li id="c-10b"><span class="let">b</span><div class="qt corr-t"><p class="calc">De 2 500 / 2 000 = 125 % à 2 050 / 2 000 = <span class="k-res">102,5 %</span> du PIB.</p></div></li>
+<li id="c-10c"><span class="let">c</span><div class="qt corr-t"><p>Des taux plus élevés pendant des années, quand l’État revient sur les marchés ; des pertes pour les banques et les assureurs qui détenaient les titres, donc pour les épargnants, et un crédit plus rare.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Perte = décote × dette restructurée ; la partie non restructurée reste due.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Appliquer la décote à toute la dette.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-9"><span class="dir">Corrigé 9</span>Le seigneuriage de la zone euro en 2025</a><a class="suiv" href="#corrige-11"><span class="dir">Corrigé 11</span>La France en 2020 et en 2022, deux façons de faire bouger le ratio</a></nav></article>
+<article class="ex co" id="co-11" data-num="11" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 11 · niveau 2, enchaîner</p><h2>La France en 2020 et en 2022, deux façons de faire bouger le ratio</h2><p class="vers-enonce"><a href="#exercice-11">Énoncé de l’exercice 11</a></p></header><ol class="q">
+<li id="c-11a"><span class="let">a</span><div class="qt corr-t"><p class="calc">2020 : (1,25 − (−4,68)) / 0,9532 × 0,982 = <span class="k-res">+6,11</span> ; variation : +6,11 − (−7,7) = <span class="k-res">+13,81</span> points ; 2022 : (1,80 − 5,82) / 1,0582 × 1,128 = <span class="k-res">−4,29</span> ; variation : −4,29 − (−2,8) = <span class="k-res">−1,49</span> point.</p></div></li>
+<li id="c-11b"><span class="let">b</span><div class="qt corr-t"><p>2020 : observée 114,9 − 98,2 = +16,7, ajustements <span class="k-res">+2,9</span> ; 2022 : observée 111,4 − 112,8 = −1,4, ajustements <span class="k-res">+0,1</span>. En 2020, l’État a prêté et garanti des prêts aux entreprises ; une part de ses emprunts a financé des actifs.</p></div></li>
+<li id="c-11c"><span class="let">c</span><div class="qt corr-t"><p class="calc">2020 : taux +1,29, volume +7,66, prix −2,84 ; 2022 : taux +1,92, volume −2,90, prix −3,30.</p></div></li>
+<li id="c-11d"><span class="let">d</span><div class="qt corr-t"><p>En 2020, la production s’effondre : le terme de volume alourdit la dette, en plus d’un déficit primaire record. En 2022, l’inflation gonfle le PIB nominal : le terme de prix retire plus que les intérêts n’ajoutent, et le ratio baisse malgré le déficit primaire.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Variation du ratio = − solde primaire + effet boule de neige (taux, volume, prix) + ajustements.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Oublier que la croissance nominale de 2020 est négative : le terme de croissance alourdit alors la dette.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-10"><span class="dir">Corrigé 10</span>Une restructuration de dette</a><a class="suiv" href="#corrige-12"><span class="dir">Corrigé 12</span>L’effort qui stabiliserait la dette française, selon le taux</a></nav></article>
+<article class="ex co" id="co-12" data-num="12" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 12 · niveau 2, enchaîner</p><h2>L’effort qui stabiliserait la dette française, selon le taux</h2><p class="vers-enonce"><a href="#exercice-12">Énoncé de l’exercice 12</a></p></header><ol class="q">
+<li id="c-12a"><span class="let">a</span><div class="qt corr-t"><p class="calc">À <span class="k-ptf">2,0 %</span> : (2,0 − 3,2) / 1,032 × 1,157 = <span class="k-res">−1,35 %</span> ; à <span class="k-ptf">3,5 %</span> : (3,5 − 3,2) / 1,032 × 1,157 = <span class="k-res">+0,34 %</span> ; à <span class="k-ptf">4,9 %</span> : (4,9 − 3,2) / 1,032 × 1,157 = <span class="k-res">+1,91 %</span>.</p></div></li>
+<li id="c-12b"><span class="let">b</span><div class="qt corr-t"><p class="calc">−1,35 − (−2,87) = <span class="k-res">1,52</span> point, soit 0,0152 × 2 991,1 ≈ <span class="k-res">45 Md€</span> ; 0,34 − (−2,87) = <span class="k-res">3,21</span> points, soit 0,0321 × 2 991,1 ≈ <span class="k-res">96 Md€</span> ; 1,91 − (−2,87) = <span class="k-res">4,78</span> points, soit 0,0478 × 2 991,1 ≈ <span class="k-res">143 Md€</span>.</p></div></li>
+<li id="c-12c"><span class="let">c</span><div class="qt corr-t"><p>Le taux apparent ne rejoint le taux de marché qu’au rythme du refinancement, environ un huitième de la dette par an : l’effort grandit à mesure que la dette se renouvelle.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Plus le taux qui finit par s’appliquer à la dette est haut, plus le solde stabilisant l’est ; l’effort se compte depuis le solde primaire actuel.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Calculer l’effort à partir du solde public total au lieu du solde primaire.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-11"><span class="dir">Corrigé 11</span>La France en 2020 et en 2022, deux façons de faire bouger le ratio</a><a class="suiv" href="#corrige-13"><span class="dir">Corrigé 13</span>Un achat de titres, puis leur effacement</a></nav></article>
+<article class="ex co" id="co-13" data-num="13" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 13 · niveau 2, enchaîner</p><h2>Un achat de titres, puis leur effacement</h2><p class="vers-enonce"><a href="#exercice-13">Énoncé de l’exercice 13</a></p></header><ol class="q">
+<li id="c-13a"><span class="let">a</span><div class="qt corr-t"><p class="calc">(<span class="k-ptf">0,015</span> − <span class="k-ptf">0,03</span>) × <span class="k-nom">150</span> = <span class="k-res">−2,25 milliards</span> : une perte ; l’État ne reçoit rien, et la perte réduit les fonds propres de la banque centrale.</p></div></li>
+<li id="c-13b"><span class="let">b</span><div class="qt corr-t"><p>La dette de l’État baisse de 150 ; la banque centrale perd l’actif : ses fonds propres baissent de 150 ; les réserves, <span class="k-res">150</span>, restent dues aux banques.</p></div></li>
+<li id="c-13c"><span class="let">c</span><div class="qt corr-t"><p class="calc">Avant comme après : <span class="k-ptf">0,03</span> × <span class="k-nom">150</span> = <span class="k-res">4,5 milliards</span> par an, sur les réserves. Le coupon de 1,5 % passait de l’État à la banque centrale : il disparaît des deux côtés.</p></div></li>
+<li id="c-13d"><span class="let">d</span><div class="qt corr-t"><p>Les banques, qui perdraient <span class="k-res">4,5 milliards</span> par an, et leurs clients : un impôt sur les réserves. Et le taux du marché tomberait vers zéro, ce qui priverait la banque centrale de son taux directeur.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Réunis, l’État et la banque centrale doivent les réserves aux banques ; effacer les titres ne change ni ce montant ni ses intérêts.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Compter comme une économie le coupon que l’État ne paie plus à la banque centrale : elle le lui reversait.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-12"><span class="dir">Corrigé 12</span>L’effort qui stabiliserait la dette française, selon le taux</a><a class="suiv" href="#corrige-14"><span class="dir">Corrigé 14</span>L’Eurosystème et la dette française, de 2019 à 2025</a></nav></article>
+<article class="ex co" id="co-14" data-num="14" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 14 · niveau 3, raisonner sur données réelles</p><h2>L’Eurosystème et la dette française, de 2019 à 2025</h2><p class="vers-enonce"><a href="#exercice-14">Énoncé de l’exercice 14</a></p></header><ol class="q">
+<li id="c-14a"><span class="let">a</span><div class="qt corr-t"><p class="calc">2019 : 425,2 / 2 387,4 = <span class="k-res">17,8 %</span> ; 2022 : 834,6 / 2 955,6 = <span class="k-res">28,2 %</span> ; 2025 : 663,1 / 3 460,5 = <span class="k-res">19,2 %</span>.</p></div></li>
+<li id="c-14b"><span class="let">b</span><div class="qt corr-t"><p>Des investisseurs privés, français et étrangers : l’État emprunte auprès d’eux pour rembourser les titres arrivés à échéance. De fin 2022 à fin 2025, les titres de l’Eurosystème passent de 834,6 à 663,1 Md€.</p></div></li>
+<li id="c-14c"><span class="let">c</span><div class="qt corr-t"><p>Les titres rapportent le taux de leur achat, faible ; les réserves créées pour les payer coûtent le taux de dépôt. Tant qu’il était négatif (−0,50 %), la banque centrale gagnait sur les deux ; quand il a dépassé le rendement des titres, elle a perdu.</p></div></li>
+<li id="c-14d"><span class="let">d</span><div class="qt corr-t"><p>Oui : l’État ne reçoit plus de dividendes tant que les pertes ne sont pas comblées. Réunis, l’État et la banque centrale ont emprunté à taux variable, en réserves, ce qu’ils empruntaient à taux fixe : ils ont gagné quand les taux étaient bas, perdu quand ils ont monté.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> L’assouplissement quantitatif transforme une dette publique à taux fixe en une dette au taux du jour : il fait gagner l’État quand les taux baissent, perdre quand ils montent.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Croire que les titres détenus par la banque centrale ne coûtent rien à l’État : il paie les réserves, par la banque centrale.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-13"><span class="dir">Corrigé 13</span>Un achat de titres, puis leur effacement</a><a class="suiv" href="#corrige-15"><span class="dir">Corrigé 15</span>L’Italie de 2011 à 2013, deux équilibres pour une même dette ?</a></nav></article>
+<article class="ex co" id="co-15" data-num="15" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 15 · niveau 3, raisonner sur données réelles</p><h2>L’Italie de 2011 à 2013, deux équilibres pour une même dette ?</h2><p class="vers-enonce"><a href="#exercice-15">Énoncé de l’exercice 15</a></p></header><ol class="q">
+<li id="c-15a"><span class="let">a</span><div class="qt corr-t"><p class="calc">novembre 2011 : (7,06 − 1,87) × 100 = <span class="k-res">519 points de base</span> ; juillet 2013 : (4,42 − 1,56) × 100 = <span class="k-res">286 points de base</span>.</p></div></li>
+<li id="c-15b"><span class="let">b</span><div class="qt corr-t"><p class="calc">novembre 2011 : (7,06 − 2,5) / 1,025 × 1,25 = <span class="k-res">5,56 %</span> ; juillet 2013 : (4,42 − 2,5) / 1,025 × 1,25 = <span class="k-res">2,34 %</span>.</p></div></li>
+<li id="c-15c"><span class="let">c</span><div class="qt corr-t"><p>En novembre 2011, il faudrait 5,6 % du PIB : bien plus que 2 %, la dette monterait. En juillet 2013, 2,3 % : à peine plus que 2 %, la dette monterait lentement, et un effort modeste suffirait.</p></div></li>
+<li id="c-15d"><span class="let">d</span><div class="qt corr-t"><p>La même dette, avec la même croissance, est soutenable ou non selon le taux qu’exigent les prêteurs. En s’engageant à acheter sans limite, sous conditions, la BCE a rendu la crainte d’un défaut sans objet : les prêteurs ont baissé le taux exigé, et le mauvais équilibre a disparu.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Un taux exigé plus haut relève le solde stabilisant : la crainte d’un défaut peut le provoquer ; un prêteur en dernier ressort crédible l’évite.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Comparer l’écart de taux en points de pourcentage et en points de base sans multiplier par 100.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-14"><span class="dir">Corrigé 14</span>L’Eurosystème et la dette française, de 2019 à 2025</a><a class="suiv" href="#corrige-16"><span class="dir">Corrigé 16</span>La France de 1938 à 1950, une dette qui a fondu</a></nav></article>
+<article class="ex co" id="co-16" data-num="16" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 16 · niveau 3, raisonner sur données réelles</p><h2>La France de 1938 à 1950, une dette qui a fondu</h2><p class="vers-enonce"><a href="#exercice-16">Énoncé de l’exercice 16</a></p></header><ol class="q">
+<li id="c-16a"><span class="let">a</span><div class="qt corr-t"><p class="calc">101,6 × 9,67 / 24,58 = <span class="k-res">40,0 %</span> du PIB.</p></div></li>
+<li id="c-16b"><span class="let">b</span><div class="qt corr-t"><p class="calc">24,58 / 17,91 = <span class="k-res">× 1,37</span>.</p></div></li>
+<li id="c-16c"><span class="let">c</span><div class="qt corr-t"><p class="calc">101,6 × 9,67 / 1,37 ≈ <span class="k-res">717 %</span> du PIB (contrefactuel : prix constants, même dette nominale).</p><p>C’est surtout l’inflation, qui a multiplié les prix sans multiplier d’autant la dette, qui a fait fondre son poids : les prêteurs à taux fixe l’ont payée. Ce calcul suppose une dette en francs inchangée, alors que les déficits auraient été différents sans l’inflation.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Ratio final = ratio initial × multiplication de la dette nominale / multiplication du PIB nominal.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Diviser par le PIB en volume au lieu du PIB nominal.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-15"><span class="dir">Corrigé 15</span>L’Italie de 2011 à 2013, deux équilibres pour une même dette ?</a><a class="suiv" href="#corrige-17"><span class="dir">Corrigé 17</span>Démontrer la formule du ratio de dette</a></nav></article>
+<article class="ex co" id="co-17" data-num="17" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 17 · niveau 4, aller plus loin</p><h2>Démontrer la formule du ratio de dette</h2><p class="vers-enonce"><a href="#exercice-17">Énoncé de l’exercice 17</a></p></header><ol class="q">
+<li id="c-17a"><span class="let">a</span><div class="qt corr-t"><p>En divisant par <var>Y</var>(t) : <var>d</var>(t) = (1 + <var>i</var>) <var>D</var>(t − 1) / ((1 + γ) <var>Y</var>(t − 1)) + (<var>G</var>(t) − <var>T</var>(t)) / <var>Y</var>(t) = ((1 + <var>i</var>) / (1 + γ)) <var>d</var>(t − 1) + (<var>G</var>(t) − <var>T</var>(t)) / <var>Y</var>(t). En retranchant <var>d</var>(t − 1) : ((1 + <var>i</var>) / (1 + γ) − 1) = (<var>i</var> − γ) / (1 + γ).</p></div></li>
+<li id="c-17b"><span class="let">b</span><div class="qt corr-t"><p class="calc">Exact : (3 − 10) / 1,10 × 1,00 = <span class="k-res">−6,36</span> points ; approché : (3 − 10) × 1,00 = −7 points. L’erreur, 0,64 point, grandit avec la croissance : elle compte en période de forte inflation.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> La formule exacte divise par 1 + γ ; l’approximation suffit quand la croissance nominale est faible.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Oublier que le PIB de l’année t divise aussi le déficit primaire de l’année t.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-16"><span class="dir">Corrigé 16</span>La France de 1938 à 1950, une dette qui a fondu</a><a class="suiv" href="#corrige-18"><span class="dir">Corrigé 18</span>Le point d’arrêt du ratio et la vitesse à laquelle on s’en approche</a></nav></article>
+<article class="ex co" id="co-18" data-num="18" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 18 · niveau 4, aller plus loin</p><h2>Le point d’arrêt du ratio et la vitesse à laquelle on s’en approche</h2><p class="vers-enonce"><a href="#exercice-18">Énoncé de l’exercice 18</a></p></header><ol class="q">
+<li id="c-18a"><span class="let">a</span><div class="qt corr-t"><p>C’est la formule du ratio, réécrite. Au point d’arrêt, <var>d</var>∞ = <var>q</var> <var>d</var>∞ + (<var>G</var> − <var>T</var>) / <var>Y</var>, d’où <var>d</var>∞ (1 − <var>q</var>) = (<var>G</var> − <var>T</var>) / <var>Y</var>, avec 1 − <var>q</var> = (γ − <var>i</var>) / (1 + γ).</p></div></li>
+<li id="c-18b"><span class="let">b</span><div class="qt corr-t"><p>En retranchant les deux égalités : <var>d</var>(t) − <var>d</var>∞ = <var>q</var> (<var>d</var>(t − 1) − <var>d</var>∞), et par récurrence. Si <var>i</var> &lt; γ, <var>q</var> &lt; 1 et l’écart disparaît ; si <var>i</var> &gt; γ, <var>q</var> &gt; 1 et l’écart grandit : avec un déficit primaire, la dette n’a pas de point d’arrêt.</p></div></li>
+<li id="c-18c"><span class="let">c</span><div class="qt corr-t"><p class="calc"><var>d</var>∞ = 1,04 × 2 / (0,04 − 0,02) = <span class="k-res">104 %</span> du PIB ; <var>q</var> = 1,02 / 1,04 = 0,9808 ; t = ln 2 / − ln <var>q</var> ≈ <span class="k-res">36 ans</span>.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Quand la croissance dépasse le taux, le ratio converge vers d∞, lentement si l’écart est petit.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Confondre le point d’arrêt et le solde stabilisant : l’un est une dette, l’autre un solde.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-17"><span class="dir">Corrigé 17</span>Démontrer la formule du ratio de dette</a><a class="suiv" href="#corrige-19"><span class="dir">Corrigé 19</span>Pourquoi le taux apparent comble un <span class="nb">m-ième</span> de l’écart chaque année</a></nav></article>
+<article class="ex co" id="co-19" data-num="19" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 19 · niveau 4, aller plus loin</p><h2>Pourquoi le taux apparent comble un m-ième de l’écart chaque année</h2><p class="vers-enonce"><a href="#exercice-19">Énoncé de l’exercice 19</a></p></header><ol class="q">
+<li id="c-19a"><span class="let">a</span><div class="qt corr-t"><p>Un titre sur <var>m</var> change de taux : le taux moyen gagne (<var>i</var><sub>m</sub> − <var>i</var>(t − 1)) / <var>m</var>.</p></div></li>
+<li id="c-19b"><span class="let">b</span><div class="qt corr-t"><p class="calc"><var>i</var><sub>m</sub> − <var>i</var>(t) = (<var>i</var><sub>m</sub> − <var>i</var>(t − 1)) (1 − 1 / <var>m</var>) ; moitié comblée quand (7/8)<sup>t</sup> = 1/2 : t = ln 2 / − ln(7/8) ≈ <span class="k-res">5,2 ans</span>.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Avec une dette de m ans, il faut environ 0,7 × m années pour combler la moitié de l’écart avec le taux de marché.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Croire que toute la dette est refinancée au bout de m / 2 ans.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-18"><span class="dir">Corrigé 18</span>Le point d’arrêt du ratio et la vitesse à laquelle on s’en approche</a><a class="suiv" href="#corrige-20"><span class="dir">Corrigé 20</span>Jusqu’où l’inflation <span class="nb">rapporte-t-elle</span> sur les billets ?</a></nav></article>
+<article class="ex co" id="co-20" data-num="20" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé de l’exercice 20 · niveau 4, aller plus loin</p><h2>Jusqu’où l’inflation <span class="nb">rapporte-t-elle</span> sur les billets ?</h2><p class="vers-enonce"><a href="#exercice-20">Énoncé de l’exercice 20</a></p></header><ol class="q">
+<li id="c-20a"><span class="let">a</span><div class="qt corr-t"><p>La dérivée de π <var>b</var><sub>0</sub> e<sup>− <var>a</var> π</sup> vaut <var>b</var><sub>0</sub> e<sup>− <var>a</var> π</sup> (1 − <var>a</var> π) : nulle pour π = 1 / <var>a</var>, où le seigneuriage vaut <var>b</var><sub>0</sub> / (<var>a</var> e).</p></div></li>
+<li id="c-20b"><span class="let">b</span><div class="qt corr-t"><p class="calc">π = 1 / 2 = <span class="k-res">50 %</span> par an ; maximum : 10 / (2 × 2,718) ≈ <span class="k-res">1,84 %</span> du PIB, loin des 5 % : au-delà, l’inflation fait fondre la base de la taxe.</p></div></li>
+</ol>
+<p class="co-bilan"><span class="etq">À retenir</span> Le seigneuriage a un maximum : plus d’inflation fait fondre les billets que l’on taxe.</p>
+<p class="co-bilan"><span class="etq">Erreur fréquente</span> Croire que le seigneuriage croît sans limite avec l’inflation.</p>
+<nav class="ex-pied" aria-label="Corrigé précédent et suivant"><a class="prec" href="#corrige-19"><span class="dir">Corrigé 19</span>Pourquoi le taux apparent comble un <span class="nb">m-ième</span> de l’écart chaque année</a><span></span></nav></article>
+<article class="ex co" id="co-probleme" data-num="probleme" hidden>
+<header class="ex-tete"><p class="ex-sur">Corrigé du problème · noté sur 20 points</p><h2>Les États-Unis <span class="nb">peuvent-ils</span> stabiliser leur dette ?</h2><p class="vers-enonce"><a href="#probleme">Sujet du problème</a></p></header>
+<h3 class="pb-co-partie"><span class="num">1</span>Le poids de la dette</h3><ol class="q">
+<li id="pbc-1"><span class="let">1</span><div class="qt corr-t"><p class="pts">1 point</p><p class="calc">2019 : 17 170 / 21 540 = <span class="k-nom" style="color:#1F6F8B">79,7 %</span> ; 2021 : 23 144 / 23 746 = <span class="k-nom" style="color:#1F6F8B">97,5 %</span> ; 2025 : 30 847 / 30 861 = <span class="k-nom" style="color:#1F6F8B">100,0 %</span> ; hausse : <span class="k-res">+20,3 points</span>.</p></div></li>
+<li id="pbc-2"><span class="let">2</span><div class="qt corr-t"><p class="pts">1 point</p><p class="calc">Solde primaire = recettes − (dépenses − intérêts) = 5 376 − (7 044 − 999) = <span class="k-res">−669 Md$</span>, soit −669 / 30 861 = <span class="k-res">−2,17 %</span> du PIB.</p><p>Barème : 0,5 point pour la formule du solde primaire, 0,5 pour le calcul.</p></div></li>
+</ol>
+<h3 class="pb-co-partie"><span class="num">2</span>Taux et croissance</h3><ol class="q">
+<li id="pbc-3"><span class="let">3</span><div class="qt corr-t"><p class="pts">1 point</p><p class="calc">999 / 28 837 = <span class="k-ptf">3,46 %</span>, proche du taux moyen de décembre 2024 (3,34 %).</p><p>La charge nette d’intérêts comprend aussi des intérêts hors titres négociables : les deux mesures ne coïncident pas exactement.</p></div></li>
+<li id="pbc-4"><span class="let">4</span><div class="qt corr-t"><p class="pts">2 points</p><p class="calc">Ratio de fin 2024 : 98,1 %. Effet boule de neige : (3,46 − 5,0) / 1,050 × 0,981 = <span class="k-res">−1,44</span> point ; variation : −1,44 − (−2,17) = <span class="k-res">+0,73</span> point.</p><p>Observée : 100,0 − 98,1 = +1,9 point ; écart de +1,2 point : les ajustements (prêts de l’État fédéral, trésorerie, écarts entre la comptabilité budgétaire et la dette). Barème : 1 point pour l’effet boule de neige, 0,5 pour la variation, 0,5 pour le commentaire.</p></div></li>
+<li id="pbc-5"><span class="let">5</span><div class="qt corr-t"><p class="pts">1 point</p><p class="calc">Solde stabilisant = (3,46 − 5,0) / 1,050 × 0,981 = <span class="k-res">−1,44 %</span> du PIB : la croissance permet un déficit primaire d’environ 1,4 % du PIB.</p></div></li>
+</ol>
+<h3 class="pb-co-partie"><span class="num">3</span>L’effort</h3><ol class="q">
+<li id="pbc-6"><span class="let">6</span><div class="qt corr-t"><p class="pts">1 point</p><p class="calc">−1,44 − (−2,17) = <span class="k-res">0,73 point</span> de PIB, soit 0,0073 × 30 861 ≈ <span class="k-res">225 Md$</span>.</p></div></li>
+<li id="pbc-7"><span class="let">7</span><div class="qt corr-t"><p class="pts">2 points</p><p class="calc">1,000 / 1,050 = <span class="k-res">0,95 point</span> de PIB par point de taux, environ 293 Md$ par an.</p><p>Si le taux égale la croissance, le solde stabilisant est nul : l’effort passe à 2,17 points de PIB, tout le déficit primaire. Barème : 1 point pour chaque calcul.</p></div></li>
+</ol>
+<h3 class="pb-co-partie"><span class="num">4</span>La Réserve fédérale</h3><ol class="q">
+<li id="pbc-8"><span class="let">8</span><div class="qt corr-t"><p class="pts">1 point</p><p class="calc">2021 : 5 652 / 23 144 = <span class="k-res">24,4 %</span> ; 2025 : 4 228 / 30 847 = <span class="k-res">13,7 %</span>.</p></div></li>
+<li id="pbc-9"><span class="let">9</span><div class="qt corr-t"><p class="pts">1 point</p><p class="calc">2021 : 23 144 − 5 652 = <span class="k-res">17 492 Md$</span> ; 2025 : 30 847 − 4 228 = <span class="k-res">26 619 Md$</span>.</p><p>Aux déficits s’ajoute le resserrement quantitatif : la Réserve fédérale ne remplace plus tous les titres qui arrivent à échéance, et le Trésor emprunte auprès d’autres investisseurs pour les rembourser.</p></div></li>
+<li id="pbc-10"><span class="let">10</span><div class="qt corr-t"><p class="pts">2 points</p><p class="calc">2021 : 17 492 + 4 040 = <span class="k-res">21 532 Md$</span>, dont <span class="k-res">18,8 %</span> en réserves ; 2025 : 26 619 + 2 853 = <span class="k-res">29 472 Md$</span>, dont <span class="k-res">9,7 %</span> en réserves.</p><p>Il n’a pas réduit ce que l’ensemble doit : il a remplacé des titres à taux fixe par des réserves rémunérées au taux du jour, ce qui expose le Trésor à la hausse des taux de court terme. Barème : 1 point pour les calculs, 1 pour l’interprétation.</p></div></li>
+<li id="pbc-11"><span class="let">11</span><div class="qt corr-t"><p class="pts">2 points</p><p>Le résultat de la Réserve fédérale vaut à peu près (taux de ses titres − taux des réserves) × titres : quand le taux des réserves dépasse le rendement des titres, achetés quand les taux étaient bas, elle perd.</p><p class="calc">243 / 30 861 = <span class="k-res">0,79 %</span> du PIB.</p><p>Le Trésor : il ne reçoit plus de bénéfices tant que l’actif différé n’est pas comblé. Barème : 1 point pour l’explication, 0,5 pour le calcul, 0,5 pour le payeur.</p></div></li>
+</ol>
+<h3 class="pb-co-partie"><span class="num">5</span>Annuler ?</h3><ol class="q">
+<li id="pbc-12"><span class="let">12</span><div class="qt corr-t"><p class="pts">1 point</p><p class="calc">4 228 / 30 861 = <span class="k-res">13,7 points</span> de PIB ; ce que l’ensemble doit aux autres ne change pas : les réserves restent dues.</p></div></li>
+<li id="pbc-13"><span class="let">13</span><div class="qt corr-t"><p class="pts">2 points</p><p class="calc">La croissance nominale gagne 3 points : le ratio baisse d’environ 3 / 1,050 × 1,000 ≈ <span class="k-res">2,86 points</span>.</p><p>Attendue ensuite, l’inflation se retrouve dans les taux exigés : le taux apparent la rattrape à mesure que la dette se refinance, et seuls les titres à taux fixe déjà émis l’ont payée. Barème : 1 point pour le calcul, 1 pour l’explication.</p></div></li>
+<li id="pbc-14"><span class="let">14</span><div class="qt corr-t"><p class="pts">2 points</p><p>Exemple de synthèse. La dette détenue par le public est passée de 79,7 % à 100,0 % du PIB de 2019 à 2025. En 2025, la croissance nominale (5,0 %) dépasse encore le taux apparent (3,46 %) : l’effet boule de neige retire environ 1,4 point par an, et un déficit primaire d’environ 1,4 % du PIB stabiliserait la dette. Le déficit primaire de 2,2 % la fait encore monter : l’effort, 0,7 point de PIB, reste modéré. Mais il est fragile : chaque point de taux en plus, une fois la dette refinancée, en ajoute 0,95, et le taux moyen a presque doublé depuis 2021. La Réserve fédérale n’y change pas grand-chose : ses achats n’ont pas réduit ce que le secteur public doit, ils l’ont rendu sensible aux taux courts, et elle perd depuis 2022. Les États-Unis peuvent stabiliser leur dette au prix d’un effort modeste tant que la croissance dépasse le taux ; sans effort, la dette continuera de monter.</p><p>Barème : 1 point pour l’argument chiffré (taux, croissance, effort), 1 pour le rôle de la Réserve fédérale et la nuance.</p></div></li>
+</ol>
+</article></div></div></section></main><footer class="pied"><p>Fiche de révision du chapitre 6. Les données observées viennent des sources citées sous chaque graphique et chaque exercice ; les exemples fictifs sont signalés comme tels. Le corrigé des exercices et du problème est dans l’onglet Corrigé de cette page.</p></footer>
+<script>
+/* Fiches de révision (HTML, quatre onglets) : navigation par onglets et par adresse, sommaire qui suit la lecture, vrai ou faux,
+   savoir-faire, exercices, dépliage des coups de pouce et des corrections, vérification des résultats.
+   Aucun stockage : réponses, cases cochées et saisies disparaissent à la fermeture de la page.
+   Adresses : #essentiel, #vrai-faux, #savoir-faire, #exercices, #corrige (onglets) ; #exercice-4 (un exercice), #corrige-4 (son
+   corrigé, dans les fiches à faire sur papier) ; tout identifiant de la page
+   (#ess-2, #vf-3, #sf-2-2, #q-4b…) ouvre l'onglet qui le contient puis fait défiler jusqu'à lui. */
+(function () {
+  'use strict';
+  var NB = ' ';
+  /* onglets de la page, dans l'ordre (quatre, ou cinq avec l'onglet Corrigé des fiches à faire sur papier) */
+  var PANNEAUX = tous('.panneau').map(function (p) { return p.id.replace(/^p-/, ''); });
+  var SOMMAIRES = { 'essentiel': '.g-essentiel .cote-nav a', 'savoir-faire': '.g-sf .cote-nav a', 'probleme': '.g-pb .cote-nav a' };
+  /* adresse d'un exercice et de son corrigé : #exercice-4 (article ex-4), #corrige-4 (article co-4) */
+  var SERIES = { 'exercices': { prefixe: 'exercice', art: 'ex-' }, 'corrige': { prefixe: 'corrige', art: 'co-' } };
+  var panneauCourant = 'essentiel', exCourant = {};
+
+  function tous(sel, racine) { return Array.prototype.slice.call((racine || document).querySelectorAll(sel)); }
+  function hautPanneaux() { return document.querySelector('.bandeau').offsetHeight; }
+  function remonter() { var h = hautPanneaux(); if (window.scrollY > h) window.scrollTo(0, h); }
+
+  /* ------------------------------------------------------------------ navigation */
+  function destination(id) {
+    if (!id || PANNEAUX.indexOf(id) >= 0) return { p: id || 'essentiel' };
+    var m = /^(exercice|corrige)-(\d+|probleme)$/.exec(id);
+    if (m) {
+      var p = m[1] === 'exercice' ? 'exercices' : 'corrige';
+      if (document.getElementById(SERIES[p].art + m[2])) return { p: p, ex: m[2] };
+    }
+    var el = document.getElementById(id);
+    if (el) {
+      var pan = el.closest('.panneau'), art = el.closest('.ex');
+      if (pan && art) return { p: pan.id.replace(/^p-/, ''), ex: art.getAttribute('data-num'), cible: id };
+      if (pan) return { p: pan.id.replace(/^p-/, ''), cible: id };
+    }
+    return { p: 'essentiel' };
+  }
+
+  function montrerPanneau(p) {
+    PANNEAUX.forEach(function (id) {
+      var actif = id === p, t = document.getElementById('t-' + id);
+      document.getElementById('p-' + id).hidden = !actif;
+      t.setAttribute('aria-selected', actif ? 'true' : 'false');
+      t.tabIndex = actif ? 0 : -1;
+    });
+    panneauCourant = p;
+  }
+
+  /* un seul exercice (ou un seul corrigé) affiché dans son onglet ; la liste de gauche le marque */
+  function montrerExercice(p, n) {
+    var pan = document.getElementById('p-' + p), arts = tous('.ex', pan);
+    if (!arts.length) return;
+    if (!n) n = exCourant[p] || arts[0].getAttribute('data-num');
+    exCourant[p] = String(n);
+    arts.forEach(function (a) { a.hidden = a.getAttribute('data-num') !== exCourant[p]; });
+    var cote = pan.querySelector('.cote'), lien = null;
+    tous('.cote-nav a[data-ex]', pan).forEach(function (a) {
+      var actif = a.getAttribute('data-ex') === exCourant[p];
+      a.setAttribute('aria-current', actif ? 'true' : 'false');
+      if (actif) lien = a;
+    });
+    /* la liste de gauche défile pour que l'exercice affiché y reste visible */
+    if (cote && lien && cote.scrollHeight > cote.clientHeight) {
+      var y = lien.offsetTop, h = lien.offsetHeight;
+      if (y < cote.scrollTop || y + h > cote.scrollTop + cote.clientHeight) cote.scrollTop = y - (cote.clientHeight - h) / 2;
+    }
+    var sel = pan.querySelector('.ex-choix select');
+    if (sel) sel.value = exCourant[p];
+  }
+
+  function router() {
+    var h;
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (err) { h = ''; }
+    var d = destination(h);
+    montrerPanneau(d.p);
+    montrerExercice(d.p, d.ex);
+    var cible = d.cible && document.getElementById(d.cible);
+    if (cible) cible.scrollIntoView({ block: 'start' });
+    else remonter();
+    suivre();
+  }
+
+  /* sommaire de gauche : la section en cours de lecture est mise en évidence */
+  function suivre() {
+    var sel = SOMMAIRES[panneauCourant];
+    if (!sel) return;
+    var liens = tous(sel), seuil = window.innerHeight * 0.3, actif = liens[0];
+    liens.forEach(function (a) {
+      var s = document.getElementById(a.getAttribute('href').slice(1));
+      if (s && s.getBoundingClientRect().top <= seuil) actif = a;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) actif = liens[liens.length - 1];
+    liens.forEach(function (a) { a.setAttribute('aria-current', a === actif ? 'true' : 'false'); });
+  }
+  var attente = false;
+  window.addEventListener('scroll', function () {
+    if (attente) return;
+    attente = true;
+    window.requestAnimationFrame(function () { attente = false; suivre(); });
+  }, { passive: true });
+  window.addEventListener('resize', suivre);
+
+  window.addEventListener('hashchange', router);
+
+  /* flèches gauche et droite dans la barre d'onglets */
+  document.querySelector('.onglets').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var tabs = tous('.onglets a'), i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+    tabs[j].focus();
+    location.hash = tabs[j].getAttribute('href');
+    e.preventDefault();
+  });
+
+  tous('.ex-choix select').forEach(function (sel) {
+    sel.addEventListener('change', function () { location.hash = '#' + (sel.getAttribute('data-prefixe') || 'exercice') + '-' + sel.value; });
+  });
+
+  /* ------------------------------------------------------------------ vrai ou faux */
+  function majScore() {
+    var qs = tous('.vf-q'), rep = 0, bons = 0, n = qs.length;
+    qs.forEach(function (q) {
+      var r = q.getAttribute('data-repondu'), p = document.querySelector('.pastille[href="#' + q.id + '"]');
+      if (r) { rep++; if (r === 'juste') bons++; }
+      if (p) {
+        p.classList.toggle('juste', r === 'juste');
+        p.classList.toggle('faux', r === 'faux');
+        p.setAttribute('aria-label', 'Affirmation ' + q.id.slice(3) + (r === 'juste' ? ', réponse juste' : r === 'faux' ? ', réponse fausse' : ''));
+      }
+    });
+    var reste = n - rep, s = reste > 1 ? 's' : '', h;
+    if (!rep) h = 'Aucune réponse pour l’instant.';
+    else if (reste) h = '<b>' + bons + ' juste' + (bons > 1 ? 's' : '') + ' sur ' + rep + '</b><span>' + reste + ' affirmation' + s + ' restante' + s + '</span>';
+    else h = '<b>' + bons + ' sur ' + n + '</b><span>' + (bons === n ? 'Tout est juste.' : 'Relisez les explications des réponses fausses.') + '</span>';
+    tous('.score-txt').forEach(function (t) { t.innerHTML = h; });
+    var c = document.querySelector('[data-cpt="vf"]');
+    if (c) c.textContent = rep + '/' + n;
+  }
+
+  function repondre(b) {
+    var q = b.closest('.vf-q');
+    if (q.getAttribute('data-repondu')) return;
+    var vrai = q.getAttribute('data-vrai') === '1', choisi = b.getAttribute('data-rep') === '1', juste = vrai === choisi;
+    q.setAttribute('data-repondu', juste ? 'juste' : 'faux');
+    tous('.rep', q).forEach(function (x) {
+      var v = x.getAttribute('data-rep') === '1';
+      x.disabled = true;
+      if (v === choisi) x.classList.add('choisi');
+      if (v === vrai) x.classList.add('bonne');
+    });
+    var v = q.querySelector('.verdict');
+    v.className = 'verdict ' + (juste ? 'juste' : 'faux');
+    v.textContent = (juste ? 'Juste.' : 'Non.') + ' L’affirmation est ' + (vrai ? 'vraie.' : 'fausse.');
+    q.querySelector('.vf-expl').hidden = false;
+    majScore();
+  }
+
+  function recommencer() {
+    tous('.vf-q').forEach(function (q) {
+      q.removeAttribute('data-repondu');
+      tous('.rep', q).forEach(function (x) { x.disabled = false; x.classList.remove('choisi', 'bonne'); });
+      q.querySelector('.verdict').className = 'verdict';
+      q.querySelector('.verdict').textContent = '';
+      q.querySelector('.vf-expl').hidden = true;
+    });
+    majScore();
+    remonter();
+    var premier = document.querySelector('.vf-q .rep');
+    if (premier) premier.focus({ preventScroll: true });
+  }
+
+  /* ------------------------------------------------------------------ savoir-faire */
+  function majSavoirFaire() {
+    var c = tous('.sait'), n = c.filter(function (x) { return x.checked; }).length;
+    var el = document.querySelector('[data-cpt="sf"]');
+    if (el) el.textContent = n + '/' + c.length;
+    tous('[data-cpt-long="sf"]').forEach(function (x) { x.textContent = n; });
+  }
+  document.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('.sait')) majSavoirFaire(); });
+
+  /* ------------------------------------------------------------------ dépliage */
+  function basculer(b) {
+    var cible = document.getElementById(b.getAttribute('aria-controls'));
+    if (!cible) return;
+    var ouvrir = cible.hidden;
+    cible.hidden = !ouvrir;
+    b.setAttribute('aria-expanded', ouvrir ? 'true' : 'false');
+    if (ouvrir && cible.classList.contains('verif')) {
+      var champ = cible.querySelector('input');
+      if (champ) champ.focus({ preventScroll: true });
+    }
+  }
+
+  /* ------------------------------------------------------------------ vérification des résultats */
+  function lire(s) {
+    s = s.replace(/[\s  ]/g, '').replace(/[−–]/g, '-').replace(/[%€$×xX]/g, '').replace(',', '.');
+    if (s.charAt(0) === '+') s = s.slice(1);
+    if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+    return parseFloat(s);
+  }
+  function pres(a, b, tol) { return Math.abs(a - b) <= tol + 1e-12; }
+
+  function diagnostic(x, r) {
+    if (pres(x, r.v, r.tol)) return { juste: true, msg: 'exact.' };
+    for (var i = 0; i < r.err.length; i++) if (pres(x, r.err[i].v, r.tol)) return { juste: false, msg: r.err[i].msg };
+    if (r.u === '%') {
+      if (pres(x * 100, r.v, r.tol)) return { juste: false, msg: 'exprimez le résultat en pour cent, en multipliant par 100.' };
+      if (Math.abs(x) < 10 && pres((x - 1) * 100, r.v, r.tol)) return { juste: false, msg: 'c’est le facteur 1 + <var>g</var>' + NB + '; retranchez 1, puis multipliez par 100.' };
+      if (pres(x - 100, r.v, r.tol)) return { juste: false, msg: 'c’est un indice base 100' + NB + '; retranchez 100 pour obtenir l’évolution en pour cent.' };
+    }
+    if (r.fact && pres(1 + x / 100, r.v, r.tol)) return { juste: false, msg: 'c’est une hausse en pour cent' + NB + '; on demande le facteur multiplicatif, 1 + <var>g</var>.' };
+    if (r.v !== 0 && pres(-x, r.v, r.tol)) return { juste: false, msg: 'attention au signe.' };
+    if (pres(x, r.v, 3 * r.tol)) return { juste: false, msg: 'presque, vérifiez vos arrondis.' };
+    return { juste: false, msg: 'pas encore.' };
+  }
+
+  function majuscule(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function verifier(bloc) {
+    var champs = tous('input[data-rep]', bloc), retour = bloc.querySelector('.valider-l .retour');
+    var lignes = [], toutJuste = true;
+    champs.forEach(function (c) {
+      var r = JSON.parse(c.getAttribute('data-rep')), lab = c.closest('label').querySelector('.lab');
+      var nom = lab ? lab.textContent.trim() : '', x = lire(c.value), d;
+      c.classList.remove('juste');
+      if (c.value.trim() === '') d = { juste: false, msg: 'à compléter.' };
+      else if (x === null) d = { juste: false, msg: 'entrez un nombre (virgule ou point pour les décimales).' };
+      else d = diagnostic(x, r);
+      if (d.juste) c.classList.add('juste');
+      toutJuste = toutJuste && d.juste;
+      lignes.push(champs.length > 1 ? '<b>' + nom + '</b>' + NB + ': ' + d.msg : majuscule(d.msg));
+    });
+    retour.innerHTML = champs.length > 1 && toutJuste ? 'Tout est exact.' : lignes.join(' ');
+  }
+
+  function choisir(o) {
+    var ligne = o.closest('.choix');
+    tous('.option', ligne).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); x.classList.remove('faux'); });
+    o.setAttribute('aria-pressed', 'true');
+    var juste = o.getAttribute('data-juste') === '1';
+    if (!juste) o.classList.add('faux');
+    ligne.querySelector('.retour').textContent = juste ? 'Exact.' : 'Non.';
+  }
+
+  /* ------------------------------------------------------------------ clics et clavier */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null;
+    if (!t) return;
+    var b;
+    /* un lien vers l'adresse déjà affichée ne déclenche pas hashchange : on refait la navigation */
+    if ((b = t.closest('a[href^="#"]')) && b.getAttribute('href') === location.hash) { e.preventDefault(); router(); return; }
+    if ((b = t.closest('button[aria-controls]'))) { basculer(b); return; }
+    if ((b = t.closest('.vf-q .rep'))) { repondre(b); return; }
+    if ((b = t.closest('[data-recommencer]'))) { recommencer(); return; }
+    if ((b = t.closest('.verif .valider'))) { verifier(b.closest('.verif')); return; }
+    if ((b = t.closest('.option'))) { choisir(b); return; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.verif input')) {
+      e.preventDefault();
+      verifier(e.target.closest('.verif'));
+    }
+  });
+
+  /* état initial : le navigateur peut avoir rétabli des cases cochées au rechargement */
+  majScore();
+  majSavoirFaire();
+  router();
+})();
+</script>
+</body></html>
